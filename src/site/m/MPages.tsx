@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Mail, Phone, Plus } from "lucide-react";
-import type { Video } from "@/cms/content";
+import { isPortrait, type Video } from "@/cms/content";
 import { SEED, type AboutContent, type BookContent, type ContactContent, type FaqContent, type HomeContent, type PortfolioContent, type SignatureContent, type SiteContent, type StoriesContent, type VideosContent } from "@/cms/types";
 import { Img, Reveal, Rich, bgUrl, BG_PHONE_WIDTH } from "../ui";
 import { HeroSlider, Masonry, Reviews } from "../widgets";
 import ContactForm from "../ContactForm";
-import { Player, PlayMark, VideoThumb, usePlayer } from "../video/Player";
+import { InlineFrame, Player, PlayMark, VideoThumb, usePlayer } from "../video/Player";
 import { homeFilms, useCategories } from "../video/ClassicFilms";
 import { MStoriesSection } from "../stories";
 import { MBookCard, MPageHero, Pill, prettyPhone, sentence, sentenceCase } from "./MLayout";
@@ -37,7 +37,7 @@ function SectionHead({ title, children, light = false }: { title: string; childr
 function FilmTile({ v, onPlay, feature = false }: { v: Video; onPlay: () => void; feature?: boolean }) {
   return (
     <button type="button" className={`mfilm${feature ? " mfilm--feature" : ""}`} onClick={onPlay} aria-label={`Play ${v.title || "film"}`}>
-      <VideoThumb id={v.youtube_id} alt="" />
+      <VideoThumb id={v.youtube_id} alt="" portrait={v.orientation === "portrait"} />
       <span className="mfilm__shade" aria-hidden="true" />
       <span className="mfilm__play"><PlayMark size={feature ? "lg" : "sm"} /></span>
       <span className="mfilm__cap">
@@ -50,10 +50,27 @@ function FilmTile({ v, onPlay, feature = false }: { v: Video; onPlay: () => void
 
 /* ================================== Home ================================== */
 
+/**
+ * Home page films (modern): laid out like the classic design (one large film, the others beside it, titles underneath).
+ * A film plays right here in the large frame (no popup); pressing another film while one plays switches to it.
+ * Portrait (9:16) films play in a tall upright frame.
+ */
 function MFilms({ c, videos }: { c: HomeContent["films"]; videos: Video[] }) {
   const films = homeFilms(videos);
-  const p = usePlayer(films.length);
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
   if (!films.length) return null;
+  const cur = Math.min(active, films.length - 1);
+  const a = films[cur];
+  const others = films.map((v, i) => ({ v, i })).filter((x) => x.i !== cur);
+  const play = (i: number) => {
+    setActive(i);
+    setPlaying(true);
+    // on phones the large frame sits above the list: bring it into view
+    const r = stage.current?.getBoundingClientRect();
+    if (r && (r.top < 0 || r.top > window.innerHeight * 0.6)) window.scrollTo({ top: window.scrollY + r.top - 110, behavior: "smooth" });
+  };
   return (
     <section className="mwrap mfilms">
       <div className="mfilms__card">
@@ -61,19 +78,50 @@ function MFilms({ c, videos }: { c: HomeContent["films"]; videos: Video[] }) {
           {c.text && <Rich html={c.text} className="mfilms__text" />}
           {c.button?.label && <Pill href={c.button.href} label={c.button.label} light />}
         </SectionHead>
-        <div className={`mfilms__grid n${films.length}`}>
-          {films.map((v, i) => <FilmTile key={v.id} v={v} feature={i === 0} onPlay={() => p.open(i)} />)}
+        <div className={`mfilms__stage${others.length ? "" : " is-single"}`}>
+          <div className={`mfeat${isPortrait(a) ? " is-portrait" : ""}`} ref={stage}>
+            <div className="mfeat__frame">
+              {playing ? (
+                <InlineFrame key={a.id} v={a} />
+              ) : (
+                <button type="button" className="mfeat__poster" onClick={() => play(cur)} aria-label={`Play ${a.title || "film"}`}>
+                  <VideoThumb id={a.youtube_id} alt="" eager portrait={isPortrait(a)} />
+                  <span className="mfilm__shade" aria-hidden="true" />
+                  <span className="mfilm__play"><PlayMark size="lg" /></span>
+                </button>
+              )}
+            </div>
+            <div className="mfeat__cap">
+              <span className="mfeat__title">{a.title || "Untitled film"}</span>
+              {a.category && <span className="mchip mchip--glass">{a.category}</span>}
+            </div>
+          </div>
+          {others.length > 0 && (
+            <ul className={`mfilms__list n${others.length}`} aria-label="More films">
+              {others.map(({ v, i }) => (
+                <li key={v.id}>
+                  <button type="button" className="msmall" onClick={() => play(i)} aria-label={`Play ${v.title || "film"}`}>
+                    <span className="msmall__frame">
+                      <VideoThumb id={v.youtube_id} alt="" portrait={isPortrait(v)} />
+                      <span className="mfilm__shade" aria-hidden="true" />
+                      <span className="mfilm__play"><PlayMark size="sm" /></span>
+                    </span>
+                    <span className="msmall__cap">
+                      <span className="msmall__title">{v.title || "Untitled film"}</span>
+                      {v.category && <span className="msmall__cat">{v.category}</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
-      <Player videos={films} index={p.index} onClose={p.close} onIndex={p.setIndex} />
     </section>
   );
 }
 
 export function MHome({ c, videos, stories }: { c: HomeContent; videos: Video[]; stories?: StoriesContent }) {
-  // the home page leads with weddings: the hero bar offers weddings and photography & videography sessions
-  const options = [{ title: "Wedding", href: "/booking/wedding/" }, { title: "Photography & Videography", href: "/booking/" }];
-  const [lead, ...rest] = c.candid.images;
   return (
     <>
       <section className="mhero">
@@ -85,15 +133,11 @@ export function MHome({ c, videos, stories }: { c: HomeContent; videos: Video[];
             <p className="mchip mchip--glass mhero__eyebrow">{c.intro.eyebrow}</p>
             <h1 className="mhero__title"><Acrostic text={c.intro.title} /></h1>
           </div>
-          <nav className="mhero__quick" aria-label="Book a session">
-            <ul>{options.map((o) => <li key={o.href}><a href={o.href}>{o.title}</a></li>)}</ul>
-            <a href="/book/" className="mhero__book">Book now<i aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2} /></i></a>
-          </nav>
+          <p className="mhero__tagline">Photography &amp; Videography</p>
         </div>
       </section>
 
       <section className="mwrap mintro">
-        <div className="mintro__mark" aria-hidden="true"><img src="/brand/tplum-logo-dark.png" alt="" width={96} height={54} loading="lazy" /></div>
         <Reveal><Rich html={c.intro.body} className="mintro__body" /></Reveal>
       </section>
 
@@ -112,10 +156,19 @@ export function MHome({ c, videos, stories }: { c: HomeContent; videos: Video[];
         </div>
       </section>
 
-      <section className="mwrap mcandid">
-        <div className="mcandid__head"><Reveal as="h2" className="mh2 mcandid__h">{c.candid.heading}</Reveal></div>
-        <div className="mcandid__lead m2-frame"><Img image={lead} sizes="(max-width: 767px) 92vw, 560px" /></div>
-        {rest.map((img, i) => <div key={i} className={`mcandid__img mcandid__img--${i + 1} m2-frame`}><Img image={img} sizes="(max-width: 767px) 46vw, 300px" /></div>)}
+      {/* Candid moments: the same section as the classic design */}
+      <section className="candid">
+        <div className="box">
+          <div className="head"><Reveal as="h2" className="h-fulgate">{c.candid.heading}</Reveal></div>
+          <div className="row">
+            <Img image={c.candid.images[0]} sizes="(max-width: 767px) 100vw, 560px" />
+            <Img image={c.candid.images[1]} sizes="(max-width: 767px) 100vw, 560px" />
+          </div>
+          <div className="row">
+            <Img image={c.candid.images[2]} sizes="(max-width: 767px) 100vw, 560px" />
+            <Img image={c.candid.images[3]} sizes="(max-width: 767px) 100vw, 560px" />
+          </div>
+        </div>
       </section>
 
       {stories && <MStoriesSection c={c.stories} stories={stories} />}

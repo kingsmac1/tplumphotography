@@ -21,7 +21,7 @@ try {
   const [rows, ig, videos, settings] = await Promise.all([
     get('cms_published?select=key,content'),
     get('instagram_posts?select=permalink,caption,image_url,width,height&hidden=eq.false&order=posted_at.desc&limit=8').catch(() => []),
-    get('videos?select=id,youtube_id,title,description,category,on_home,sort_order&active=eq.true&order=sort_order.asc,created_at.desc').catch(() => []),
+    get('videos?select=id,youtube_id,title,description,category,on_home,sort_order,orientation&active=eq.true&order=sort_order.asc,created_at.desc').catch(() => []),
     get('business_settings?select=site_design,allow_design_switch&id=eq.1').catch(() => []),
   ])
   const docs = {}

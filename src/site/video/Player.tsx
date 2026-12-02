@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Video } from "@/cms/content";
-import { embedUrl, thumbHq, thumbMax } from "@/lib/youtube";
+import { isPortrait, type Video } from "@/cms/content";
+import { embedUrl, thumbHq, thumbMax, thumbPortrait } from "@/lib/youtube";
 import "./video.css";
 
 /**
@@ -12,15 +12,40 @@ import "./video.css";
 
 /** hqdefault straight away; swapped for the sharp 1280×720 frame when YouTube has one (it answers a tiny grey
  *  120×90 placeholder, not an error, when it doesn't, so the width is checked). */
-export function VideoThumb({ id, alt, eager = false, className = "" }: { id: string; alt: string; eager?: boolean; className?: string }) {
+export function VideoThumb({ id, alt, eager = false, className = "", portrait = false }: { id: string; alt: string; eager?: boolean; className?: string; portrait?: boolean }) {
   const [src, setSrc] = useState(thumbHq(id));
   useEffect(() => {
     setSrc(thumbHq(id));
     const img = new Image();
-    img.onload = () => { if (img.naturalWidth > 200) setSrc(thumbMax(id)); };
-    img.src = thumbMax(id);
-  }, [id]);
+    // portrait films: YouTube's upright Shorts thumbnail when there is one (otherwise the middle of hqdefault)
+    img.onload = () => { if (img.naturalWidth > 200) setSrc(portrait ? thumbPortrait(id) : thumbMax(id)); };
+    img.src = portrait ? thumbPortrait(id) : thumbMax(id);
+  }, [id, portrait]);
+  if (portrait) {
+    // an upright picture on a blurred copy of itself, so a vertical film reads as vertical inside a 16:9 tile
+    return (
+      <span className={`vthumb vthumb--portrait ${className}`.trim()}>
+        <img className="vthumb__bg" src={src} alt="" aria-hidden="true" loading={eager ? "eager" : "lazy"} decoding="async" />
+        <span className="vthumb__fg"><img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" /></span>
+      </span>
+    );
+  }
   return <img className={`vthumb ${className}`.trim()} src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" width={1280} height={720} />;
+}
+
+/** A film playing in the page itself (no popup): YouTube's privacy-enhanced player, 16:9 or upright 9:16. */
+export function InlineFrame({ v }: { v: Video }) {
+  return (
+    <span className={`vinline${isPortrait(v) ? " vinline--portrait" : ""}`}>
+      <iframe
+        src={embedUrl(v.youtube_id)}
+        title={v.title || "Tplum Photography film"}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowFullScreen
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+    </span>
+  );
 }
 
 /** The round play mark on a thumbnail. */
@@ -87,7 +112,7 @@ export function Player({ videos, index, onClose, onIndex }: { videos: Video[]; i
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         )}
-        <div className="vcinema__frame" key={v.youtube_id}>
+        <div className={`vcinema__frame${isPortrait(v) ? " vcinema__frame--portrait" : ""}`} key={v.youtube_id}>
           <iframe
             src={embedUrl(v.youtube_id)}
             title={v.title || "Tplum Photography film"}
@@ -114,7 +139,7 @@ export function Player({ videos, index, onClose, onIndex }: { videos: Video[]; i
             {videos.map((x, i) => (
               <li key={x.id}>
                 <button type="button" aria-current={i === index || undefined} onClick={() => onIndex(i)} aria-label={`Play ${x.title || `film ${i + 1}`}`}>
-                  <img src={thumbHq(x.youtube_id)} alt="" loading="lazy" />
+                  <img src={thumbHq(x.youtube_id)} alt="" loading="lazy" className={isPortrait(x) ? "is-portrait" : undefined} />
                 </button>
               </li>
             ))}

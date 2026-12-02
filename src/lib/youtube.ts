@@ -25,6 +25,10 @@ export function youtubeId(input: string): string | null {
 /** Thumbnails: hqdefault always exists (480×360, the 16:9 frame sits in the middle); maxresdefault (1280×720) usually does. */
 export const thumbHq = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const thumbMax = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+/** The upright thumbnail YouTube keeps for Shorts (vertical videos); missing for ordinary uploads. */
+export const thumbPortrait = (id: string) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`;
+/** A YouTube Shorts link (always vertical). */
+export const isShortsUrl = (url: string) => /youtube\.com\/shorts\//i.test(url);
 
 /** Privacy-enhanced embed (no cookies until the film plays), starting straight away, without unrelated suggestions. */
 export const embedUrl = (id: string) =>

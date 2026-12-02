@@ -17,7 +17,9 @@ const ORIGIN = "https://tplumphotography.com";
 
 export type FeedPost = { image: { src: string; srcset?: string; width?: number; height?: number; alt: string }; caption?: string; url: string };
 /** A film from Dashboard → Videos (played from YouTube). */
-export type Video = { id: string; youtube_id: string; title: string; description: string; category: string; on_home: boolean; sort_order: number };
+export type Video = { id: string; youtube_id: string; title: string; description: string; category: string; on_home: boolean; sort_order: number; orientation?: "landscape" | "portrait" };
+/** A vertical film (9:16), e.g. a YouTube Short. */
+export const isPortrait = (v: { orientation?: string }) => v.orientation === "portrait";
 export type DesignSettings = { site_design: "classic" | "modern"; allow_design_switch: boolean };
 type Published = { docs: Partial<Record<DocKey, unknown>>; instagram: FeedPost[]; videos?: Video[]; design?: DesignSettings };
 const BUILT = published as unknown as Published;
@@ -65,7 +67,7 @@ function fetchLive(): Promise<Published | null> {
   live = Promise.all([
     fetch(`${SUPABASE_URL}/rest/v1/cms_published?select=key,content`, { headers: h }).then((r) => (r.ok ? r.json() : [])),
     fetch(`${SUPABASE_URL}/rest/v1/instagram_posts?select=permalink,caption,image_url,width,height&hidden=eq.false&order=posted_at.desc&limit=8`, { headers: h }).then((r) => (r.ok ? r.json() : [])),
-    fetch(`${SUPABASE_URL}/rest/v1/videos?select=id,youtube_id,title,description,category,on_home,sort_order&active=eq.true&order=sort_order.asc,created_at.desc`, { headers: h }).then((r) => (r.ok ? r.json() : null)),
+    fetch(`${SUPABASE_URL}/rest/v1/videos?select=id,youtube_id,title,description,category,on_home,sort_order,orientation&active=eq.true&order=sort_order.asc,created_at.desc`, { headers: h }).then((r) => (r.ok ? r.json() : null)),
   ])
     .then(([rows, ig, videos]: [{ key: DocKey; content: unknown }[], { permalink: string; caption: string | null; image_url: string; width: number | null; height: number | null }[], Video[] | null]) => {
       const docs: Partial<Record<DocKey, unknown>> = {};

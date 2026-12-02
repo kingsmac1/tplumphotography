@@ -328,7 +328,7 @@ const Weddings = ({ site, stories = SEED["wedding-stories"], videos = [] }: { si
               <AnimatedSection key={v.id} delay={i * 0.05}>
                 <button type="button" onClick={() => player.open(i)} className="group block w-full text-left" aria-label={`Play ${v.title || "film"}`}>
                   <div className="relative aspect-video overflow-hidden bg-foreground grid place-items-center">
-                    <VideoThumb id={v.youtube_id} alt="" className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105" />
+                    <VideoThumb id={v.youtube_id} alt="" portrait={v.orientation === "portrait"} className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" aria-hidden="true" />
                     <span className="relative"><PlayMark /></span>
                   </div>

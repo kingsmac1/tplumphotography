@@ -12,7 +12,7 @@ function FilmCard({ v, onPlay, feature = false }: { v: Video; onPlay: () => void
   return (
     <button type="button" className={`film-card${feature ? " feature" : ""}`} onClick={onPlay} aria-label={`Play ${v.title || "film"}`}>
       <span className="frame">
-        <VideoThumb id={v.youtube_id} alt="" />
+        <VideoThumb id={v.youtube_id} alt="" portrait={v.orientation === "portrait"} />
         <span className="shade" aria-hidden="true" />
         <PlayMark size={feature ? "lg" : "md"} />
       </span>

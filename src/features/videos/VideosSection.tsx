@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ExternalLink, Eye, EyeOff, Home, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import { rebuildSite } from "@/features/cms/api";
-import { VIDEO_CATEGORIES, thumbHq, watchUrl, youtubeDetails, youtubeId } from "@/lib/youtube";
+import { VIDEO_CATEGORIES, isShortsUrl, thumbHq, watchUrl, youtubeDetails, youtubeId } from "@/lib/youtube";
 
 /**
  * Dashboard → Videos: the video portfolio. Paste a YouTube link, give it a category and it shows on the Video
@@ -10,7 +10,9 @@ import { VIDEO_CATEGORIES, thumbHq, watchUrl, youtubeDetails, youtubeId } from "
  * section. The order here is the order on the site. Visitors see changes straight away; the pre-built pages are
  * refreshed shortly after (the site rebuilds itself about 20 seconds after the last change).
  */
-type Row = { id: string; youtube_id: string; url: string; title: string; description: string; category: string; on_home: boolean; sort_order: number; active: boolean; created_at: string };
+type Row = { id: string; youtube_id: string; url: string; title: string; description: string; category: string; on_home: boolean; sort_order: number; active: boolean; created_at: string; orientation?: "landscape" | "portrait" };
+type Orientation = "landscape" | "portrait";
+const ORIENTATIONS: { value: Orientation; label: string }[] = [{ value: "landscape", label: "Landscape (16:9)" }, { value: "portrait", label: "Portrait (9:16, e.g. a Short)" }];
 const HOME_MAX = 5;
 const btn = "inline-flex items-center gap-2 px-4 py-2 text-sm border border-border hover:border-foreground disabled:opacity-40";
 const primary = "inline-flex items-center gap-2 px-4 py-2 text-sm bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-40";
@@ -93,6 +95,7 @@ export default function VideosSection() {
                   <p className="font-medium truncate">{r.title || "Untitled film"}</p>
                   <p className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-x-3 gap-y-1">
                     <span>{r.category}</span>
+                    {r.orientation === "portrait" && <span>Portrait</span>}
                     {r.on_home && r.active && <span className="inline-flex items-center gap-1 text-foreground"><Home size={12} /> On the home page</span>}
                     {!r.active && <span>Hidden</span>}
                   </p>
@@ -127,11 +130,14 @@ function AddFilm({ count, homeFull, onAdded }: { count: number; homeFull: boolea
   const [category, setCategory] = useState<string>(VIDEO_CATEGORIES[0]);
   const [description, setDescription] = useState("");
   const [onHome, setOnHome] = useState(false);
+  const [orientation, setOrientation] = useState<Orientation>("landscape");
   const [looking, setLooking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const id = youtubeId(url);
   const titled = useRef("");
+  // a Shorts link is always vertical
+  useEffect(() => { if (isShortsUrl(url)) setOrientation("portrait"); }, [url]);
   useEffect(() => {
     if (!id || titled.current === id) return;
     titled.current = id;
@@ -142,7 +148,7 @@ function AddFilm({ count, homeFull, onAdded }: { count: number; homeFull: boolea
       else setMsg("YouTube didn't share this video's details. If it's private, change it to Public or Unlisted; otherwise type a title.");
     });
   }, [id]);
-  const reset = () => { setUrl(""); setTitle(""); setDescription(""); setOnHome(false); setMsg(""); titled.current = ""; };
+  const reset = () => { setUrl(""); setTitle(""); setDescription(""); setOnHome(false); setOrientation("landscape"); setMsg(""); titled.current = ""; };
   const add = async () => {
     if (!id) { setMsg("That doesn't look like a YouTube link. Copy the address from the video page or its Share button."); return; }
     setBusy(true); setMsg("");
@@ -150,7 +156,7 @@ function AddFilm({ count, homeFull, onAdded }: { count: number; homeFull: boolea
     if (exists) { setBusy(false); setMsg("This film is already in the list."); return; }
     const { data: first } = await supabase.from("videos").select("sort_order").order("sort_order", { ascending: true }).limit(1);
     const sort = first?.[0] ? Number(first[0].sort_order) - 1 : 0;
-    const { error } = await supabase.from("videos").insert({ youtube_id: id, url: url.trim(), title: title.trim(), description: description.trim(), category, on_home: onHome && !homeFull, sort_order: sort });
+    const { error } = await supabase.from("videos").insert({ youtube_id: id, url: url.trim(), title: title.trim(), description: description.trim(), category, on_home: onHome && !homeFull, sort_order: sort, orientation });
     setBusy(false);
     if (error) { setMsg(error.message); return; }
     reset();
@@ -176,6 +182,10 @@ function AddFilm({ count, homeFull, onAdded }: { count: number; homeFull: boolea
               On the home page {homeFull && <span className="text-xs text-muted-foreground">({HOME_MAX} already)</span>}
             </label>
           </div>
+          <label className="block text-sm">Shape
+            <select className={input} value={orientation} onChange={(e) => setOrientation(e.target.value as Orientation)}>{ORIENTATIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+            <span className="block text-xs text-muted-foreground mt-1">Portrait films (shot upright on a phone, or YouTube Shorts) play in a tall frame instead of a wide one.</span>
+          </label>
           <label className="block text-sm">Short description <span className="text-muted-foreground">(optional, shown under the film)</span>
             <textarea className={input} rows={2} value={description} onChange={(e) => setDescription(e.target.value)} />
           </label>
@@ -198,11 +208,12 @@ function EditFilm({ row, onClose, onSaved }: { row: Row; onClose: () => void; on
   const [title, setTitle] = useState(row.title);
   const [category, setCategory] = useState(row.category);
   const [description, setDescription] = useState(row.description);
+  const [orientation, setOrientation] = useState<Orientation>(row.orientation === "portrait" ? "portrait" : "landscape");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const save = async () => {
     setBusy(true);
-    const { error } = await supabase.from("videos").update({ title: title.trim(), category, description: description.trim() }).eq("id", row.id);
+    const { error } = await supabase.from("videos").update({ title: title.trim(), category, description: description.trim(), orientation }).eq("id", row.id);
     setBusy(false);
     if (error) { setMsg(error.message); return; }
     onSaved("Film updated.");
@@ -215,6 +226,7 @@ function EditFilm({ row, onClose, onSaved }: { row: Row; onClose: () => void; on
         <img src={thumbHq(row.youtube_id)} alt="" className="w-full aspect-video object-cover rounded-lg" />
         <label className="block text-sm">Title<input className={input} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
         <label className="block text-sm">Category<select className={input} value={category} onChange={(e) => setCategory(e.target.value)}>{cats.map((c) => <option key={c}>{c}</option>)}</select></label>
+        <label className="block text-sm">Shape<select className={input} value={orientation} onChange={(e) => setOrientation(e.target.value as Orientation)}>{ORIENTATIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
         <label className="block text-sm">Short description<textarea className={input} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
         <div className="flex gap-2"><button className={primary} disabled={busy} onClick={() => void save()}>{busy && <Loader2 size={15} className="animate-spin" />} Save</button><button className={btn} onClick={onClose}>Cancel</button></div>
         {msg && <p className="text-sm text-destructive">{msg}</p>}
