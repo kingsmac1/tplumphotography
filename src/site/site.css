@@ -606,7 +606,7 @@ html.js .tp .reveal.fade.in { animation-name: tpFadeIn; }
 .tp .video-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 28px; }
 .tp .video-filter button { font-family: var(--lato); font-size: 14px; padding: 9px 18px; border: 1px solid #000; background: #fff; color: #000; cursor: pointer; transition: background .25s, color .25s; }
 .tp .video-filter button[aria-pressed="true"], .tp .video-filter button:hover { background: #000; color: #fff; }
-.tp .videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 18px; margin-top: 30px; }
+.tp .videos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 18px; margin-top: 30px; }
 .tp .video-filter + .videos-grid { margin-top: 0; }
 .tp .videos-empty { margin-top: 30px; font-family: var(--lato); font-size: 16px; color: #282828; }
 @media (max-width: 1024px) { .tp .videos-grid { grid-template-columns: 1fr 1fr; } }
