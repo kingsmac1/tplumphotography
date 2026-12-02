@@ -68,8 +68,30 @@
 .vcinema__strip img.is-portrait { object-position: center; }
 @media (max-width: 767px) { .vcinema__frame--portrait { width: auto; height: min(68vh, calc(100svh - 260px)); margin: 0 auto; } }
 
-/* ---------- a film playing in the page (modern home) ---------- */
-.vinline { position: absolute; inset: 0; display: block; background: #000; }
-.vinline iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* ---------- a film playing in the page (all designs): YouTube's controls off, the site's own over it ---------- */
+.vinline { position: absolute; inset: 0; display: block; overflow: hidden; background: #000; color: #fff; }
+.vinline__host, .vinline__host > div, .vinline iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vinline--portrait { background: #0b0b0b; }
-.vinline--portrait iframe { left: 50%; right: auto; width: auto; height: 100%; aspect-ratio: 9 / 16; transform: translateX(-50%); }
+.vinline--portrait .vinline__host { left: 50%; right: auto; width: auto; aspect-ratio: 9 / 16; transform: translateX(-50%); }
+.vinline__hit { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.vinline__cover { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; background: #000; }
+.vinline__cover .vthumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vinline__cover.is-loading .vthumb { opacity: .55; }
+.vinline__cover.is-loading::after { content: ""; position: relative; width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); border-top-color: #fff; animation: vin-spin .8s linear infinite; }
+@keyframes vin-spin { to { transform: rotate(360deg); } }
+.vinline__big { position: relative; }
+.vinline__bar { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(10, 10, 10, .62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font: 500 12px/1 "Lato", system-ui, sans-serif;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.vinline.is-ui .vinline__bar { opacity: 1; transform: none; pointer-events: auto; }
+.vinline__bar button { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border: 0; border-radius: 999px; background: transparent; color: #fff; cursor: pointer; }
+.vinline__bar button:hover { background: rgba(255, 255, 255, .14); }
+.vinline__bar button.is-muted { background: #fff; color: #0a0a0a; }
+.vinline__bar button:focus-visible, .vinline__hit:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.vinline__time { flex: none; min-width: 32px; text-align: center; font-variant-numeric: tabular-nums; opacity: .85; }
+.vinline__bar input[type="range"] { flex: 1; min-width: 40px; height: 4px; margin: 0 4px; -webkit-appearance: none; appearance: none; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(90deg, #fff var(--p, 0%), rgba(255, 255, 255, .28) var(--p, 0%)); }
+.vinline__bar input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.vinline__bar input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
+.vinline:fullscreen { border-radius: 0; }
+@media (max-width: 600px) { .vinline__bar { left: 6px; right: 6px; bottom: 6px; gap: 2px; padding: 4px 6px; } .vinline__time:last-of-type { display: none; } }
