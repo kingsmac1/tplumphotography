@@ -643,3 +643,12 @@ html.js .tp .reveal.fade.in { animation-name: tpFadeIn; }
   .tp .story-card .name { font-size: 19px; }
   .tp .stories-main { padding: 40px 16px 60px; }
 }
+
+/* films playing in place (classic): portrait films get an upright frame, up to ~70% of the screen tall */
+.tp .film-card.is-playing { cursor: default; }
+.tp .film-card.is-playing .frame { background: #000; }
+.tp .film-card.is-playing.is-portrait .frame { aspect-ratio: 9 / 16; height: min(70vh, 680px); width: auto; max-width: 100%; margin: 0 auto; flex: none; }
+
+/* Candid Timeless Moments: more room above the heading (both designs) */
+.tp .candid { padding-top: 70px; }
+@media (max-width: 767px) { .tp .candid { padding-top: 56px; } }

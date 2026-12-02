@@ -197,6 +197,7 @@ Started 2026-11-16 with the Supabase, Cloudflare and R2 keys. Resend comes later
 - **Modern home (2026-12-02):** films laid out like the classic design (one large, the others beside it) and played in the page (no popup; pressing another film switches while one plays); candid moments use the classic section exactly; the logo above the intro text is gone; the hero's link bar is now the text "Photography & Videography"
 - **Portrait films:** Dashboard → Videos has a Shape setting (Landscape 16:9 / Portrait 9:16; a /shorts/ link is portrait automatically; column `videos.orientation`, migration 20261202000100). Portrait films play in an upright frame about 70% of the screen tall (home page and the cinema player) and show an upright thumbnail on a blurred backdrop in 16:9 tiles
 - package-lock.json regenerated from package.json (npm ci checked)
+- **Films play in place everywhere** (classic home, Video Portfolio in both designs, Wedding page): pressing a film swaps its picture for the player; pressing another starts it and stops the first (one at a time). No popup anywhere; portrait films get an upright frame up to ~70% of the screen. Candid Timeless Moments has more room above its heading
 - **Still to do from the earlier request:** check that every page has a share image (the audit was interrupted)
 
 ## Account emails from Tplum (2026-11-18)

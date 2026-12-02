@@ -446,3 +446,7 @@ html.js .tp.tpm .reveal.in { animation: m2Rise 1.1s cubic-bezier(.2, .8, .2, 1) 
   .tp.tpm .msmall__cat { display: none; }
   .tp.tpm .mfeat__cap { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
+
+/* films playing in place (modern Video Portfolio page) */
+.tp.tpm .mfilm.is-playing { cursor: default; background: #000; }
+.tp.tpm .mfilm.is-playing.is-portrait { aspect-ratio: 9 / 16; height: min(70vh, 680px); width: auto; max-width: 100%; margin: 0 auto; }

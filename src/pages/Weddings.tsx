@@ -12,7 +12,7 @@ import type { SiteContent } from "@/cms/types";
 import { SEED, type StoriesContent } from "@/cms/types";
 import type { Video } from "@/cms/content";
 import { storyHref } from "@/site/stories";
-import { Player, PlayMark, VideoThumb, usePlayer } from "@/site/video/Player";
+import { InlineFrame, PlayMark, VideoThumb } from "@/site/video/Player";
 
 /** Simple fade-in wrapper (DMI's AnimatedSection). */
 const AnimatedSection = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number; distance?: number }) => (
@@ -34,7 +34,8 @@ const Weddings = ({ site, stories = SEED["wedding-stories"], videos = [] }: { si
   // Gallery: the couples' albums (Dashboard -> Website -> Wedding Stories), then the wedding films (Dashboard -> Videos).
   const couples = useMemo(() => stories.albums.filter((a) => a.name && (a.cover?.src || a.photos[0]?.src)), [stories]);
   const films = useMemo(() => { const w = videos.filter((v) => /wedding/i.test(v.category)); return w.length ? w : videos; }, [videos]);
-  const player = usePlayer(films.length);
+  // one film plays at a time, in place (no popup)
+  const [playingFilm, setPlayingFilm] = useState<string | null>(null);
   const heroImage = SEED.portfolio.hero.image.src;
 
   const [selectedPkg, setSelectedPkg] = useState<Pkg | null>(null);
@@ -314,7 +315,7 @@ const Weddings = ({ site, stories = SEED["wedding-stories"], videos = [] }: { si
         </section>
       )}
 
-      {/* GALLERY 2: WEDDING FILMS (played in the site's cinema player) */}
+      {/* GALLERY 2: WEDDING FILMS (played in place, one at a time) */}
       {films.length > 0 && (
         <section className="py-20 px-6 md:px-16 lg:px-20 border-t border-border">
           <AnimatedSection>
@@ -326,7 +327,16 @@ const Weddings = ({ site, stories = SEED["wedding-stories"], videos = [] }: { si
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {films.slice(0, 6).map((v, i) => (
               <AnimatedSection key={v.id} delay={i * 0.05}>
-                <button type="button" onClick={() => player.open(i)} className="group block w-full text-left" aria-label={`Play ${v.title || "film"}`}>
+                {playingFilm === v.id ? (
+                  <div className="block w-full text-left">
+                    <div className={`relative overflow-hidden bg-foreground ${v.orientation === "portrait" ? "aspect-[9/16] h-[min(70vh,640px)] w-auto max-w-full mx-auto" : "aspect-video"}`}>
+                      <InlineFrame v={v} />
+                    </div>
+                    <p className="font-display text-xl font-bold mt-4 leading-tight">{v.title || "Untitled film"}</p>
+                    {v.category && <p className="text-xs font-body text-muted-foreground tracking-widest mt-1 uppercase">{v.category}</p>}
+                  </div>
+                ) : (
+                <button type="button" onClick={() => setPlayingFilm(v.id)} className="group block w-full text-left" aria-label={`Play ${v.title || "film"}`}>
                   <div className="relative aspect-video overflow-hidden bg-foreground grid place-items-center">
                     <VideoThumb id={v.youtube_id} alt="" portrait={v.orientation === "portrait"} className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" aria-hidden="true" />
@@ -335,10 +345,10 @@ const Weddings = ({ site, stories = SEED["wedding-stories"], videos = [] }: { si
                   <p className="font-display text-xl font-bold mt-4 leading-tight">{v.title || "Untitled film"}</p>
                   {v.category && <p className="text-xs font-body text-muted-foreground tracking-widest mt-1 uppercase">{v.category}</p>}
                 </button>
+                )}
               </AnimatedSection>
             ))}
           </div>
-          <Player videos={films.slice(0, 6)} index={player.index} onClose={player.close} onIndex={player.setIndex} />
         </section>
       )}
 

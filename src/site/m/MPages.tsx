@@ -5,7 +5,7 @@ import { SEED, type AboutContent, type BookContent, type ContactContent, type Fa
 import { Img, Reveal, Rich, bgUrl, BG_PHONE_WIDTH } from "../ui";
 import { HeroSlider, Masonry, Reviews } from "../widgets";
 import ContactForm from "../ContactForm";
-import { InlineFrame, Player, PlayMark, VideoThumb, usePlayer } from "../video/Player";
+import { InlineFrame, PlayMark, VideoThumb } from "../video/Player";
 import { homeFilms, useCategories } from "../video/ClassicFilms";
 import { MStoriesSection } from "../stories";
 import { MBookCard, MPageHero, Pill, prettyPhone, sentence, sentenceCase } from "./MLayout";
@@ -34,10 +34,14 @@ function SectionHead({ title, children, light = false }: { title: string; childr
   );
 }
 
-function FilmTile({ v, onPlay, feature = false }: { v: Video; onPlay: () => void; feature?: boolean }) {
+/** A film tile that plays in place (no popup); one at a time per page (see FilmCard in ClassicFilms.tsx). */
+function FilmTile({ v, onPlay, playing = false, feature = false }: { v: Video; onPlay: () => void; playing?: boolean; feature?: boolean }) {
+  const portrait = isPortrait(v);
+  const cls = `mfilm${feature ? " mfilm--feature" : ""}${portrait ? " is-portrait" : ""}${playing ? " is-playing" : ""}`;
+  if (playing) return <div className={cls}><InlineFrame v={v} /></div>;
   return (
-    <button type="button" className={`mfilm${feature ? " mfilm--feature" : ""}`} onClick={onPlay} aria-label={`Play ${v.title || "film"}`}>
-      <VideoThumb id={v.youtube_id} alt="" portrait={v.orientation === "portrait"} />
+    <button type="button" className={cls} onClick={onPlay} aria-label={`Play ${v.title || "film"}`}>
+      <VideoThumb id={v.youtube_id} alt="" portrait={portrait} />
       <span className="mfilm__shade" aria-hidden="true" />
       <span className="mfilm__play"><PlayMark size={feature ? "lg" : "sm"} /></span>
       <span className="mfilm__cap">
@@ -361,7 +365,7 @@ export function MBook({ c }: { c: BookContent }) {
 
 export function MVideos({ c, videos }: { c: VideosContent; videos: Video[] }) {
   const { cats, cat, setCat, shown } = useCategories(videos);
-  const p = usePlayer(shown.length);
+  const [playing, setPlaying] = useState<string | null>(null);
   return (
     <>
       <MPageHero heading={c.hero.heading} image={c.hero.image} />
@@ -377,12 +381,11 @@ export function MVideos({ c, videos }: { c: VideosContent; videos: Video[] }) {
                 {cats.map((x) => <button key={x} type="button" aria-pressed={cat === x} onClick={() => setCat(x)}>{x} <span>{videos.filter((v) => v.category === x).length}</span></button>)}
               </div>
             )}
-            <div className="mvideos__grid">{shown.map((v, i) => <FilmTile key={v.id} v={v} onPlay={() => p.open(i)} />)}</div>
+            <div className="mvideos__grid">{shown.map((v) => <FilmTile key={v.id} v={v} playing={playing === v.id} onPlay={() => setPlaying(v.id)} />)}</div>
           </>
         )}
       </section>
       <MBookCard book={c.book} />
-      <Player videos={shown} index={p.index} onClose={p.close} onIndex={p.setIndex} />
     </>
   );
 }
