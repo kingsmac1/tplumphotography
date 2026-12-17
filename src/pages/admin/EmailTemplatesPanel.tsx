@@ -14,6 +14,7 @@ type TemplateMeta = {
 
 /** Names, timing and placeholders for each automatic email. The subject and body are stored in the database. */
 export const TEMPLATE_META: TemplateMeta[] = [
+  { key: "wedding_request", name: "Wedding enquiry received", group: "Clients", when: "Right after a couple sends the wedding booking form (no package or price yet)", variables: ["summary", "client_name", "shoot_date", "location", "shoot_setting"] },
   { key: "booking_confirmation", name: "Booking confirmed", group: "Clients", when: "Right after a photography or wedding booking is submitted", variables: ["summary", "client_name", "service_summary", "shoot_date", "shoot_time", "location", "shoot_setting", "grand_total"] },
   { key: "studio_confirmation", name: "Studio space request received", group: "Clients", when: "Right after a studio space rental is submitted", variables: ["summary", "client_name", "space_name", "rental_date", "rental_time", "duration", "extras", "grand_total"] },
   { key: "event_confirmation", name: "Event request received", group: "Clients", when: "Right after an event booking is submitted", variables: ["summary", "client_name", "event_type", "event_dates", "event_time", "agreed_amount"] },

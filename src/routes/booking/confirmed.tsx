@@ -47,7 +47,7 @@ function Confirmed() {
           <>
             <h1 className="font-display text-5xl mb-4">Payment not completed</h1>
             <p className="text-muted-foreground">Your time is held for 30 minutes. You can go back and try again, or contact us at {site.contact.email.toLowerCase()}.</p>
-            <a href="/booking/" className="inline-block mt-8 border border-foreground px-6 py-3 text-sm tracking-widest">BACK TO BOOKING</a>
+            <a href="/booking/wedding/#book" className="inline-block mt-8 border border-foreground px-6 py-3 text-sm tracking-widest">BACK TO BOOKING</a>
           </>
         ) : (
           <>
@@ -59,11 +59,15 @@ function Confirmed() {
                 <p><span className="text-muted-foreground">Reference:</span> <strong>{st.reference}</strong></p>
                 <p><span className="text-muted-foreground">Booking:</span> {st.kind}</p>
                 {st.when && <p><span className="text-muted-foreground">When:</span> {st.when}</p>}
-                <p><span className="text-muted-foreground">Total:</span> {formatMoney(st.total)}</p>
-                <p><span className="text-muted-foreground">Paid:</span> {formatMoney(st.paid)}</p>
-                {st.balance > 0 && <p><span className="text-muted-foreground">Balance due:</span> {formatMoney(st.balance)}</p>}
+                {st.total > 0 && <>
+                  <p><span className="text-muted-foreground">Total:</span> {formatMoney(st.total)}</p>
+                  <p><span className="text-muted-foreground">Paid:</span> {formatMoney(st.paid)}</p>
+                  {st.balance > 0 && <p><span className="text-muted-foreground">Balance due:</span> {formatMoney(st.balance)}</p>}
+                </>}
                 <p className="pt-2">
-                  {st.paid > 0
+                  {st.total <= 0
+                    ? "We have your wedding details. We'll be in touch shortly to arrange a consultation, and if WhatsApp opened, send us the message there too."
+                    : st.paid > 0
                     ? "A confirmation and payment receipt have been emailed to you."
                     : session_id
                       ? "We are confirming your payment. You'll receive an email shortly."

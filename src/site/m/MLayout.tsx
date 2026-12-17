@@ -107,7 +107,9 @@ export function MInstagram({ site, posts }: { site: SiteContent; posts: IgPost[]
 
 export function MFooter({ site }: { site: SiteContent }) {
   const f = site.footer;
-  const links = flatMenu(site.menu.items as Parameters<typeof flatMenu>[0]).filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i);
+  // the portrait and Tplum Kiddies pages are reached only from the menu, so the footer leaves them out
+  const menuOnly = /^\/booking(\/kiddies)?\/?$/;
+  const links = flatMenu(site.menu.items as Parameters<typeof flatMenu>[0]).filter((l, i, a) => !menuOnly.test(l.href) && a.findIndex((x) => x.href === l.href) === i);
   const phone = site.contact.phone;
   return (
     <footer className="mfoot">

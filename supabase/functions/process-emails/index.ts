@@ -155,6 +155,9 @@ export function design(templateKey: string, v: Record<string, string>): EmailDes
       return { eyebrow: "Photography booking", title: "Booking confirmed", preheader: "Your Tplum Photography session is booked.",
         rows: [["Package", v.service_summary], ["Date", v.shoot_date], ["Time", v.shoot_time], ["Setting", [v.shoot_setting, v.location].filter(Boolean).join(" · ")], ["Paid", v.amount_paid], ["Balance", v.balance]],
         total: { label: "Total", value: v.grand_total }, buttons: [wa] };
+    case "wedding_request":
+      return { eyebrow: "Wedding enquiry", title: "Request received", preheader: "We have your wedding details and will be in touch to arrange a consultation.",
+        rows: [["Wedding date", v.shoot_date], ["Venue", [v.shoot_setting, v.location].filter((x) => x && x !== "Wedding").join(" · ")]], buttons: [wa] };
     case "studio_confirmation":
       return { eyebrow: "Studio space", title: "Request received", preheader: "We have your studio space request.",
         rows: [["Space", v.space_name], ["Date", v.rental_date], ["Time", v.rental_time], ["Duration", `${v.duration} minutes`], ["Extras", v.extras]],
@@ -194,7 +197,7 @@ export function design(templateKey: string, v: Record<string, string>): EmailDes
         rows: [["Invoice", v.invoice_number], ["Due date", v.due_date]], total: { label: "Balance due", value: v.balance },
         buttons: v.pay_url ? [{ label: "View & pay invoice", href: v.pay_url }] : [wa] };
     case "owner_booking":
-      return { eyebrow: "New submission", title: "New booking", preheader: `${v.client_name} · ${v.shoot_date}`, buttons: ownerButtons() };
+      return { eyebrow: "New submission", title: v.consultation ? "New wedding enquiry: arrange a consultation" : "New booking", preheader: `${v.client_name} · ${v.shoot_date}`, buttons: ownerButtons() };
     case "owner_studio":
       return { eyebrow: "New submission", title: "New studio space rental", preheader: `${v.client_name} · ${v.rental_date}`, buttons: ownerButtons() };
     case "owner_event":
@@ -538,13 +541,16 @@ Deno.serve(async (req) => {
           grand_total: money(b.grand_total),
           amount_paid: money(b.amount_paid),
           balance: money(Math.max(0, (Number(b.grand_total) || 0) - (Number(b.amount_paid) || 0))),
-          details: detailsTable([line("Name", b.full_name), line("Phone", b.phone), line("Email", email), line("Gender", b.gender), line("Birthday", b.date_of_birth), line("Shoot type", b.shoot_type), line("Date", b.shoot_date), line("Time", b.shoot_time), line("Setting / venue", [b.shoot_setting, b.location].filter(Boolean).join(" · ")), line("Package", b.service_summary), line("Extras", b.selected_extras), line("Outfits", b.outfits), line("Total", money(b.grand_total)), line("Socials", b.social_handles), line("Inspiration / notes", b.inspiration_links)]),
+          consultation: b.service_pricing_mode === "wedding_consultation" ? "1" : "",
+          details: detailsTable([line("Name", b.full_name), line("Phone", b.phone), line("Email", email), line("Gender", b.gender), line("Birthday", b.date_of_birth), line("Shoot type", b.shoot_type), line("Date", b.shoot_date), line("Time", b.shoot_time), line("Setting / venue", [b.shoot_setting, b.location].filter(Boolean).join(" · ")), line("Package", b.service_summary), line("Extras", b.selected_extras), line("Outfits", b.outfits), line("Total", b.service_pricing_mode === "wedding_consultation" ? "" : money(b.grand_total)), line("Socials", b.social_handles), line("Inspiration / notes", b.inspiration_links), line("Notes", b.notes)]),
         };
         const src = { sourceTable: "bookings", sourceId: id };
 
         // Confirmation + owner alert: once, when the booking arrives. Manual admin entries are not announced.
         if (b.source !== "manual") {
-          await send(budget, { db, templateKey: "booking_confirmation", dedupeKey: `booking_confirmation:bookings:${id}`, to: email, vars, ...src });
+          // a wedding enquiry (no package or price yet) gets "request received"; everything else "booking confirmed"
+          const ck = vars.consultation ? "wedding_request" : "booking_confirmation";
+          await send(budget, { db, templateKey: ck, dedupeKey: `${ck}:bookings:${id}`, to: email, vars, ...src });
           if (owners.length) await send(budget, { db, templateKey: "owner_booking", dedupeKey: `owner_booking:bookings:${id}`, to: owners, vars, replyTo: email, ...src });
         }
 

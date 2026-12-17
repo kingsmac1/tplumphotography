@@ -294,7 +294,7 @@ const Overview = ({ pendingReviews: _pendingReviews, onNavigate }: { pendingRevi
               {next3.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-white/20 p-6 text-sm font-body text-white/70">
                   New bookings from the website appear here as soon as they arrive.
-                  <a href="/book/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white text-[#0a0a0a] px-4 py-2 text-xs font-bold">Open the booking page <ArrowUpRight size={14} /></a>
+                  <a href="/booking/wedding/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-white text-[#0a0a0a] px-4 py-2 text-xs font-bold">Open the booking page <ArrowUpRight size={14} /></a>
                 </div>
               ) : (
                 <ul className="space-y-2.5">

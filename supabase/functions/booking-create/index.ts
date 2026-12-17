@@ -115,6 +115,22 @@ Deno.serve(handle(async (req, body) => {
         service_summary: [svc.name, promoPercent ? `Coupon ${promoCode.toUpperCase()} (${promoPercent}% off)` : ''].filter(Boolean).join(' | '),
         source: kiddies ? 'kiddies_form' : 'booking_form',
       }
+    } else if (kind === 'wedding' && !clip(body.packageId, 80)) {
+      // Wedding consultation request (the website's wedding form): no package or price. The studio reviews it and
+      // arranges a consultation; the package and price are agreed then and set on the booking from the dashboard.
+      const c = (body.client ?? {}) as Record<string, unknown>
+      const { name, email, phone, date } = requireClient(c, 'shoot_date')
+      quote = { lines: [], serviceTotal: 0, extrasTotal: 0, subtotal: 0, discount: 0, tax: 0, taxName: '', total: 0 } as unknown as Quote
+      table = 'bookings'
+      itemName = `Wedding consultation — ${date}`
+      row = {
+        full_name: name, email, phone, shoot_type: 'Wedding', shoot_date: date, shoot_time: null, duration_minutes: 720,
+        location: clip(c.location, 200), shoot_setting: clip(c.shoot_setting, 200) || 'Wedding', selected_service: 'Wedding consultation',
+        service_price: 0, service_pricing_mode: 'wedding_consultation', selected_extras: '', extras_detail: [],
+        service_total: 0, extras_total: 0, discount_total: 0, grand_total: 0, notes: clip(c.notes, 3000),
+        social_handles: clip(c.social_handles, 500), inspiration_links: clip(c.inspiration_links, 3000),
+        service_summary: clip(c.service_summary, 500) || 'Wedding consultation request', source: 'wedding_form',
+      }
     } else if (kind === 'wedding') {
       const c = (body.client ?? {}) as Record<string, unknown>
       const { name, email, phone, date } = requireClient(c, 'shoot_date')

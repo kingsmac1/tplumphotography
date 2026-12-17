@@ -4,3 +4,6 @@
 /invoice/:token     /invoice/?t=:token    301
 /contract/:token/   /contract/?t=:token   301
 /contract/:token    /contract/?t=:token   301
+# The old booking hub: every booking now starts with the wedding enquiry form.
+/book/    /booking/wedding/#book    301
+/book     /booking/wedding/#book    301

@@ -446,7 +446,7 @@ const Booking = ({ category = "portrait" }: { category?: SessionCategory }) => {
             </>
           ) : <h1 className="font-display text-5xl md:text-7xl mb-2">Pricing &amp; Booking</h1>}
           {!kiddies && <Link
-            to="/booking/wedding/"
+            to="/booking/wedding/#book"
             className="group flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-accent text-accent-foreground px-6 py-6 md:px-10 md:py-8 my-6 transition-opacity hover:opacity-90"
           >
             <div>

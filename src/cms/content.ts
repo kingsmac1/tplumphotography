@@ -30,14 +30,36 @@ export const BUILT_VIDEOS: Video[] = BUILT.videos ?? [];
 /** The owner's design settings as they were when the site was built (the <head> script applies them before paint). */
 export const BUILT_DESIGN: DesignSettings = { site_design: BUILT.design?.site_design === "modern" ? "modern" : "classic", allow_design_switch: BUILT.design?.allow_design_switch !== false };
 
+/** Where every booking button and call to action goes: the wedding enquiry form. */
+export const WEDDING_FORM = "/booking/wedding/#book";
+/** The booking pages a button might name (the booking hub, portraits, Tplum Kiddies, events). */
+const BOOKING_PAGE = /^\/(book|booking|booking\/kiddies|booking\/wedding|events)\/?(#.*)?$/;
+/**
+ * Booking links, whatever the CMS says: buttons and calls to action all open the wedding form. The portrait and
+ * Tplum Kiddies pages are reached only from the menu (site.menu), where links are kept, except that the old booking
+ * hub (/book/) points at the wedding page.
+ */
+export function routeBooking<T>(v: T, inMenu = false): T {
+  if (Array.isArray(v)) return v.map((x) => routeBooking(x, inMenu)) as T;
+  if (!v || typeof v !== "object") return v;
+  const out: Record<string, unknown> = {};
+  for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+    if (k === "href" && typeof x === "string") {
+      out[k] = inMenu ? (/^\/book\/?$/.test(x) ? "/booking/wedding/" : x) : BOOKING_PAGE.test(x) ? WEDDING_FORM : x;
+    } else out[k] = routeBooking(x, inMenu || k === "menu");
+  }
+  return out as T;
+}
+const siteOf = (over: unknown) => routeBooking(mergeContent(SEED.site, over));
+
 function assemble<K extends PageKey>(key: K, docs: Partial<Record<DocKey, unknown>>, instagram: FeedPost[], videos: Video[] = []) {
-  const site = mergeContent(SEED.site, docs.site);
+  const site = siteOf(docs.site);
   return {
     site,
     videos,
     // the couples' albums (home page section, Wedding Stories pages)
-    stories: mergeContent(SEED["wedding-stories"], docs["wedding-stories"]),
-    page: mergeContent(SEED[key], docs[key]) as PageContentMap[K],
+    stories: routeBooking(mergeContent(SEED["wedding-stories"], docs["wedding-stories"])),
+    page: routeBooking(mergeContent(SEED[key], docs[key])) as PageContentMap[K],
     // Live Instagram posts once the feed is connected; until then the posts captured from the WordPress site.
     posts: (instagram.length >= 4 ? instagram : site.instagramSection.posts) as FeedPost[],
     origin: ORIGIN,
@@ -50,11 +72,11 @@ function assemble<K extends PageKey>(key: K, docs: Partial<Record<DocKey, unknow
 export const getPageContent = async ({ data: key }: { data: PageKey }) => assemble(key, BUILT.docs, BUILT.instagram, BUILT.videos ?? []);
 
 /** Header/menu/footer content only (booking, client-area and other app pages). */
-export const getSiteContent = async () => ({ site: mergeContent(SEED.site, BUILT.docs.site) });
+export const getSiteContent = async () => ({ site: siteOf(BUILT.docs.site) });
 
 /** Same shape as getPageContent, for the CMS preview (draft content supplied by the editor). */
 export function previewContent<K extends PageKey>(key: K, site: unknown, page: unknown) {
-  return { site: mergeContent(SEED.site, site), page: mergeContent(SEED[key], page) as PageContentMap[K] };
+  return { site: siteOf(site), page: routeBooking(mergeContent(SEED[key], page)) as PageContentMap[K] };
 }
 
 /* ---------- live content in the browser ---------- */
@@ -86,7 +108,7 @@ export function useLiveContent<T extends { site: unknown }>(key: PageKey | null,
     let off = false;
     fetchLive().then((p) => {
       if (off || !p) return;
-      const next = key ? { ...initial, ...assemble(key, p.docs, p.instagram, p.videos ?? []) } : { ...initial, site: mergeContent(SEED.site, p.docs.site) };
+      const next = key ? { ...initial, ...assemble(key, p.docs, p.instagram, p.videos ?? []) } : { ...initial, site: siteOf(p.docs.site) };
       if (JSON.stringify(next) !== JSON.stringify(initial)) setData(next as T);
     });
     return () => { off = true; };

@@ -1,7 +1,108 @@
 {
  "docs": {},
  "instagram": [],
- "videos": [],
+ "videos": [
+  {
+   "id": "e17f951a-eb48-47bc-9b03-d92372ca84ac",
+   "youtube_id": "LwuYXvX48GA",
+   "title": "Best Bridal Entrance in Dubai",
+   "description": "",
+   "category": "Wedding",
+   "on_home": true,
+   "sort_order": -1,
+   "orientation": "portrait"
+  },
+  {
+   "id": "29d58456-8e08-40b3-a135-706900a6b85c",
+   "youtube_id": "S1hY2u0t6oY",
+   "title": "Bayo & Ayanna: a Nigerian wedding film",
+   "description": "Sample film by A-DE STUDIOS. Replace it with your own in Dashboard → Videos.",
+   "category": "Wedding",
+   "on_home": true,
+   "sort_order": 0,
+   "orientation": "landscape"
+  },
+  {
+   "id": "9e589600-09b9-45c6-a5ad-74ed8e1e5347",
+   "youtube_id": "IDWxm4O-cJI",
+   "title": "Cinematic African wedding, London",
+   "description": "Sample film by Bloomsbury Films. Replace it with your own in Dashboard → Videos.",
+   "category": "Wedding",
+   "on_home": true,
+   "sort_order": 1,
+   "orientation": "landscape"
+  },
+  {
+   "id": "ff1331a2-c658-4ee9-b6b5-885ee6d9ff06",
+   "youtube_id": "ezdA3WIkwcg",
+   "title": "A Colorado mountain wedding",
+   "description": "Sample film by Summit Photo and Film. Replace it with your own in Dashboard → Videos.",
+   "category": "Wedding",
+   "on_home": false,
+   "sort_order": 2,
+   "orientation": "landscape"
+  },
+  {
+   "id": "4679f9db-8565-4514-ae58-08f7483ce2a8",
+   "youtube_id": "BddjsLvOmys",
+   "title": "Behind the scenes: studio portraits",
+   "description": "Sample film by Shutter Squard. Replace it with your own in Dashboard → Videos.",
+   "category": "Portrait",
+   "on_home": true,
+   "sort_order": 3,
+   "orientation": "landscape"
+  },
+  {
+   "id": "8cf267b3-20f8-4244-9fe1-e1aae6b2de0e",
+   "youtube_id": "GAGhCyeP3aA",
+   "title": "Boho cake smash",
+   "description": "Sample film by Fenna&Photography. Replace it with your own in Dashboard → Videos.",
+   "category": "Kiddies",
+   "on_home": true,
+   "sort_order": 4,
+   "orientation": "landscape"
+  },
+  {
+   "id": "af738525-a9d6-49c9-84de-96f13620e1bc",
+   "youtube_id": "iAHu57I5L_o",
+   "title": "Jenna & David: wedding highlights",
+   "description": "Sample film by Story Wedding Co. Replace it with your own in Dashboard → Videos.",
+   "category": "Wedding",
+   "on_home": false,
+   "sort_order": 5,
+   "orientation": "landscape"
+  },
+  {
+   "id": "de5b6a8e-04e4-478f-a63b-122dde5f2aeb",
+   "youtube_id": "yfx9HW-vcdw",
+   "title": "Ashley & Ryan: wedding highlights",
+   "description": "Sample film by Ashley Christine Photo + Video. Replace it with your own in Dashboard → Videos.",
+   "category": "Wedding",
+   "on_home": false,
+   "sort_order": 6,
+   "orientation": "landscape"
+  },
+  {
+   "id": "311fe36c-2707-40e0-b607-95388807d1d7",
+   "youtube_id": "hHrNxUOIcPM",
+   "title": "Golden-hour portraits in Malibu",
+   "description": "Sample film by Joshua Mannila. Replace it with your own in Dashboard → Videos.",
+   "category": "Portrait",
+   "on_home": false,
+   "sort_order": 7,
+   "orientation": "landscape"
+  },
+  {
+   "id": "b10302e3-d8eb-44c4-af2f-de8f0b38e5ad",
+   "youtube_id": "3NdfwPMg1_Y",
+   "title": "Editorial beauty portraits",
+   "description": "Sample film by Chandru Bharathy. Replace it with your own in Dashboard → Videos.",
+   "category": "Portrait",
+   "on_home": false,
+   "sort_order": 8,
+   "orientation": "landscape"
+  }
+ ],
  "design": {
   "site_design": "classic",
   "allow_design_switch": true
