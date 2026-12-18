@@ -162,7 +162,7 @@ const Weddings = ({ site, stories = SEED["wedding-stories"], videos = [] }: { si
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             <a href="#book" className="inline-flex items-center gap-2 bg-white text-black hover:bg-white/90 text-sm tracking-widest px-5 py-3 transition-colors">
-              BOOK A CONSULTATION <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+              BOOK NOW <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
             </a>
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm tracking-widest border border-white/40 hover:border-white px-5 py-3 transition-colors">
