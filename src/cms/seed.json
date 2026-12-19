@@ -26,8 +26,8 @@
   },
   "header": {
    "bookButton": {
-    "label": "BOOK NOW",
-    "href": "/booking/wedding/#book"
+    "label": "CONTACT US",
+    "href": "/contact/"
    }
   },
   "contact": {
@@ -52,11 +52,11 @@
     },
     {
      "label": "Services",
-     "href": "/booking/wedding/",
+     "href": "/the-tplum-signature/",
      "children": [
       {
        "label": "Wedding",
-       "href": "/booking/wedding/"
+       "href": "/the-tplum-signature/"
       },
       {
        "label": "Photography & Videography",
@@ -447,7 +447,7 @@
   },
   "films": {
    "heading": "Video Portfolio",
-   "text": "<p>Moments in motion: wedding films, highlights and stories from our sessions.</p>",
+   "text": "<p>Every love story deserves to be told beautifully. Through cinematic films and stunning aerial views, we bring your wedding memories to life.</p>",
    "button": {
     "label": "View all films",
     "href": "/videos/"
@@ -633,10 +633,6 @@
    "button": {
     "label": "CONTACT US",
     "href": "/contact/"
-   },
-   "bookButton": {
-    "label": "BOOK NOW",
-    "href": "/booking/wedding/#book"
    },
    "image": {
     "src": "/media/dsc-5981-scaled-2400.webp",
@@ -1038,7 +1034,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1092,10 +1088,6 @@
    "button": {
     "label": "Get in Touch",
     "href": "/contact/"
-   },
-   "bookButton": {
-    "label": "Book Now",
-    "href": "/booking/wedding/#book"
    }
   }
  },
@@ -1128,11 +1120,7 @@
   },
   "intro": {
    "heading": "Contact Session!",
-   "body": "<ul><li>Kindly allow 24–48 hours for a reply. If you don’t see an email within that time, please check your spam or junk folder.</li><li>After connecting, we’ll send over our pricing and full details, and would love to arrange a Phone call, Zoom or Google Meet call to talk through your vision.</li><li>We can’t wait to connect and capture your meaningful moments.</li></ul>",
-   "bookButton": {
-    "label": "Book Now",
-    "href": "/booking/wedding/#book"
-   }
+   "body": "<ul><li>Kindly allow 24–48 hours for a reply. If you don’t see an email within that time, please check your spam or junk folder.</li><li>After connecting, we’ll send over our pricing and full details, and would love to arrange a Phone call, Zoom or Google Meet call to talk through your vision.</li><li>We can’t wait to connect and capture your meaningful moments.</li></ul>"
   },
   "form": {
    "labels": {
@@ -1251,7 +1239,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1427,7 +1415,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    },
    {
@@ -1442,7 +1430,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    },
    {
@@ -1457,7 +1445,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    },
    {
@@ -1472,7 +1460,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    }
   ],
@@ -1520,7 +1508,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1664,7 +1652,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",

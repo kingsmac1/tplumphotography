@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "@tanstack/react-router";
 import Lenis from "lenis";
-import { ArrowUp, Camera, Home as HomeIcon, LayoutGrid, Mail, Menu as MenuIcon } from "lucide-react";
+import { ArrowUp, Home as HomeIcon, LayoutGrid, Mail, Menu as MenuIcon, UserRound } from "lucide-react";
 import { SEED, type CmsImage, type SiteContent } from "@/cms/types";
 import { Img } from "./ui";
 import { IconFacebook, IconInstagram } from "./icons";
@@ -233,15 +233,16 @@ export function ModernMenu({ site, open, onClose }: { site: SiteContent; open: b
 export function TabBar({ site, onMenu }: { site: SiteContent; onMenu: () => void }) {
   const { pathname } = useLocation();
   const find = (p: string) => site.menu.items.find((i) => norm(i.href) === p);
-  const home = find("/"), work = find("/portfolio/"), contact = find("/contact/");
-  const book = site.header?.bookButton;
+  const home = find("/"), work = find("/portfolio/"), about = find("/about/");
+  // the raised middle button: the header's call to action (Contact us); bookings start on the contact page
+  const cta = site.header?.bookButton?.href ? site.header.bookButton : { href: "/contact/", label: "Contact" };
   const on = (href?: string) => (href && norm(pathname) === norm(href) ? "page" : undefined);
   return (
     <nav className="m-tabbar" aria-label="Quick links">
       {home && <a href={home.href} aria-current={on(home.href)}><HomeIcon size={20} aria-hidden="true" />{home.label}</a>}
       {work && <a href={work.href} aria-current={on(work.href)}><LayoutGrid size={20} aria-hidden="true" />{work.label}</a>}
-      {book?.label && <a href={book.href} className="m-tab-book" aria-current={on(book.href)}><span><Camera size={22} aria-hidden="true" /></span>{book.label.replace(/\s*now$/i, "")}</a>}
-      {contact && <a href={contact.href} aria-current={on(contact.href)}><Mail size={20} aria-hidden="true" />{contact.label}</a>}
+      <a href={cta.href} className="m-tab-book" aria-current={on(cta.href)}><span><Mail size={22} aria-hidden="true" /></span>{/contact/i.test(cta.label) ? "Contact" : cta.label.replace(/\s*now$/i, "")}</a>
+      {about && <a href={about.href} aria-current={on(about.href)}><UserRound size={20} aria-hidden="true" />{about.label}</a>}
       <button type="button" onClick={onMenu}><MenuIcon size={20} aria-hidden="true" />Menu</button>
     </nav>
   );

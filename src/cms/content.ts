@@ -30,23 +30,28 @@ export const BUILT_VIDEOS: Video[] = BUILT.videos ?? [];
 /** The owner's design settings as they were when the site was built (the <head> script applies them before paint). */
 export const BUILT_DESIGN: DesignSettings = { site_design: BUILT.design?.site_design === "modern" ? "modern" : "classic", allow_design_switch: BUILT.design?.allow_design_switch !== false };
 
-/** Where every booking button and call to action goes: the wedding enquiry form. */
-export const WEDDING_FORM = "/booking/wedding/#book";
-/** The booking pages a button might name (the booking hub, portraits, Tplum Kiddies, events). */
+/** Where every booking button and call to action goes: the contact page (there is no booking form for weddings). */
+export const BOOKING_TARGET = "/contact/";
+/** The wedding service page in the menu (the old wedding booking page was removed). */
+const WEDDING_PAGE = "/the-tplum-signature/";
+/** The booking pages a button might name (the old hub and wedding page, portraits, Tplum Kiddies, events). */
 const BOOKING_PAGE = /^\/(book|booking|booking\/kiddies|booking\/wedding|events)\/?(#.*)?$/;
 /**
- * Booking links, whatever the CMS says: buttons and calls to action all open the wedding form. The portrait and
- * Tplum Kiddies pages are reached only from the menu (site.menu), where links are kept, except that the old booking
- * hub (/book/) points at the wedding page.
+ * Booking links, whatever the CMS says. "Book now" buttons are gone: the header's becomes "Contact us", the others
+ * are dropped (their pages already show Contact us), and any other call to action that named a booking page opens the
+ * contact page. The portrait and Tplum Kiddies pages are reached only from the menu (site.menu), where links are kept,
+ * except that the removed wedding booking page (and the old /book/ hub) now point at the wedding service page.
  */
-export function routeBooking<T>(v: T, inMenu = false): T {
-  if (Array.isArray(v)) return v.map((x) => routeBooking(x, inMenu)) as T;
+export function routeBooking<T>(v: T, where: "menu" | "header" | "" = ""): T {
+  if (Array.isArray(v)) return v.map((x) => routeBooking(x, where)) as T;
   if (!v || typeof v !== "object") return v;
   const out: Record<string, unknown> = {};
   for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
-    if (k === "href" && typeof x === "string") {
-      out[k] = inMenu ? (/^\/book\/?$/.test(x) ? "/booking/wedding/" : x) : BOOKING_PAGE.test(x) ? WEDDING_FORM : x;
-    } else out[k] = routeBooking(x, inMenu || k === "menu");
+    if (k === "bookButton" && x && typeof x === "object" && where !== "menu") {
+      out[k] = where === "header" ? { label: "CONTACT US", href: BOOKING_TARGET } : { label: "", href: BOOKING_TARGET };
+    } else if (k === "href" && typeof x === "string") {
+      out[k] = where === "menu" ? (/^\/(book|booking\/wedding)\/?(#.*)?$/.test(x) ? WEDDING_PAGE : x) : BOOKING_PAGE.test(x) ? BOOKING_TARGET : x;
+    } else out[k] = routeBooking(x, k === "menu" ? "menu" : k === "header" ? "header" : where);
   }
   return out as T;
 }

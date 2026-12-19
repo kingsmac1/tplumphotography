@@ -273,7 +273,7 @@ function ActionCover({ id }: { id: string }) {
 
 /* ---------------------------------------------------------------- bookings */
 function Bookings({ bookings }: { bookings: MyBooking[] }) {
-  if (!bookings.length) return <Empty text="No bookings with this email yet." link={['/booking/wedding/#book', 'Book now']} />
+  if (!bookings.length) return <Empty text="No bookings with this email yet." link={['/contact/', 'Contact us']} />
   return (
     <div className="ca-list">
       {bookings.map((b) => (

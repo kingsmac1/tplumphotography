@@ -1,3 +1,4 @@
+import { ProcessList } from "../process";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Mail, Phone, Plus } from "lucide-react";
 import { isPortrait, type Video } from "@/cms/content";
@@ -137,7 +138,7 @@ export function MHome({ c, videos, stories }: { c: HomeContent; videos: Video[];
             <p className="mchip mchip--glass mhero__eyebrow">{c.intro.eyebrow}</p>
             <h1 className="mhero__title"><Acrostic text={c.intro.title} /></h1>
           </div>
-          <p className="mhero__tagline">Photography &amp; Videography</p>
+          <p className="mhero__tagline">Photography | Drone | Videography</p>
         </div>
       </section>
 
@@ -186,23 +187,22 @@ export function MHome({ c, videos, stories }: { c: HomeContent; videos: Video[];
         </div>
       </section>
 
-      <section className="mwrap mrecent">
-        <SectionHead title={c.recentWork.heading}><Pill href={c.recentWork.button.href} label={c.recentWork.button.label} dark /></SectionHead>
-        <div className="mgallery"><Masonry images={c.recentWork.images} label={c.recentWork.heading} /></div>
-      </section>
-
       <section className="mwrap mcta">
         <div className="mcta__card">
           <div className="mcta__text">
             <Reveal as="h2" className="mh2">{c.cta.heading}</Reveal>
             <Reveal className="mbtns">
               <Pill href={c.cta.button.href} label={c.cta.button.label} light />
-              {c.cta.bookButton?.label && <Pill href={c.cta.bookButton.href} label={c.cta.bookButton.label} className="mpill--ghost" />}
             </Reveal>
           </div>
           <div className="mcta__img m2-frame"><Img image={c.cta.image} sizes="(max-width: 767px) 100vw, 560px" /></div>
         </div>
       </section>
+      <section className="mwrap mrecent">
+        <SectionHead title={c.recentWork.heading}><Pill href={c.recentWork.button.href} label={c.recentWork.button.label} dark /></SectionHead>
+        <div className="mgallery"><Masonry images={c.recentWork.images} label={c.recentWork.heading} /></div>
+      </section>
+
     </>
   );
 }
@@ -230,7 +230,6 @@ export function MAbout({ c }: { c: AboutContent }) {
           <Reveal><Rich html={c.profile.body} className="mbody" /></Reveal>
           <Reveal className="mbtns">
             <Pill href={c.profile.button.href} label={c.profile.button.label} dark />
-            {c.profile.bookButton?.label && <Pill href={c.profile.bookButton.href} label={c.profile.bookButton.label} className="mpill--outline" />}
           </Reveal>
         </div>
       </section>
@@ -252,7 +251,7 @@ export function MSignature({ c }: { c: SignatureContent }) {
         <SectionHead title={c.process.heading} />
         <ol className="msteps__grid">
           {steps.map((s, i) => (
-            <li key={i} className={`mstep${i % 5 === 2 ? " mstep--dark" : ""}`}>
+            <li key={i} className="mstep">
               <span className="mstep__n">{s.n || String(i + 1).padStart(2, "0")}</span>
               <h3 className="mstep__t">{s.title}</h3>
               <p className="mstep__b">{s.body}</p>
@@ -282,11 +281,11 @@ export function MContact({ c, site }: { c: ContactContent; site: SiteContent }) 
         <div className="mcard mcard--dark mcontact-side">
           <Reveal as="h2" className="mh2">{c.intro.heading}</Reveal>
           <Reveal><Rich html={c.intro.body} className="mlist" /></Reveal>
-          {c.intro.bookButton?.label && <Reveal className="mbtns"><Pill href={c.intro.bookButton.href} label={c.intro.bookButton.label} light /></Reveal>}
           <ContactChips site={site} />
         </div>
         <div className="mcard mform"><ContactForm form={c.form} /></div>
       </section>
+      <section className="mwrap mprocess"><div className="mcard process-list--modern"><ProcessList headingClass="mh2" /></div></section>
     </>
   );
 }

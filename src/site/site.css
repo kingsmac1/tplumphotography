@@ -652,3 +652,16 @@ html.js .tp .reveal.fade.in { animation-name: tpFadeIn; }
 /* Candid Timeless Moments: more room above the heading (both designs) */
 .tp .candid { padding-top: 70px; }
 @media (max-width: 767px) { .tp .candid { padding-top: 56px; } }
+
+/* "Our Process" under the contact form (src/site/process.tsx) */
+.tp .process-list--classic { margin: 70px 10px 0; padding-top: 50px; border-top: 1px solid #e5e5e5; }
+.tp .process-list--classic h2 { font-size: 40px; line-height: 1.2; margin: 0 0 26px; }
+.tp .process-list ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
+.tp .process-list li { display: flex; align-items: baseline; gap: 16px; font-family: var(--lato); font-size: 17px; line-height: 1.5; color: #282828; padding: 12px 0; border-bottom: 1px solid #ececec; }
+.tp .process-list__n { font-family: var(--fulgate); font-size: 22px; min-width: 1.4em; color: #000; }
+.tp .process-list__more { display: inline-block; margin-top: 26px; font-family: var(--lato); font-size: 14px; letter-spacing: .04em; color: #000; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) {
+  .tp .process-list ol { grid-template-columns: 1fr; gap: 0; }
+  .tp .process-list--classic { margin-top: 50px; padding-top: 40px; }
+  .tp .process-list--classic h2 { font-size: 31px; }
+}

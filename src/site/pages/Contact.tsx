@@ -1,5 +1,6 @@
 import type { ContactContent, SiteContent } from "@/cms/types";
-import { Button, Reveal, Rich } from "../ui";
+import { Reveal, Rich } from "../ui";
+import { ProcessList } from "../process";
 import { IconMailBulk, IconPhoneAlt } from "../icons";
 import ContactForm from "../ContactForm";
 import { PageHero } from "./Portfolio";
@@ -23,10 +24,10 @@ export default function Contact({ c, site }: { c: ContactContent; site: SiteCont
             <Reveal as="h2">{c.intro.heading}</Reveal>
             <div className="divider" aria-hidden="true"><span /></div>
             <Reveal><Rich html={c.intro.body} className="bullets" /></Reveal>
-            {c.intro.bookButton?.label && <Reveal className="contact-book"><Button href={c.intro.bookButton.href} label={c.intro.bookButton.label} className="solid" /></Reveal>}
             <div className="divider" aria-hidden="true"><span /></div>
           </div>
           <ContactForm form={c.form} />
+          <ProcessList className="process-list--classic" headingClass="h-fulgate" />
         </div>
       </section>
       <section className="contact-info"><div className="box"><ContactDetails site={site} /></div></section>

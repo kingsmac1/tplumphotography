@@ -450,3 +450,8 @@ html.js .tp.tpm .reveal.in { animation: m2Rise 1.1s cubic-bezier(.2, .8, .2, 1) 
 /* films playing in place (modern Video Portfolio page) */
 .tp.tpm .mfilm.is-playing { cursor: default; background: #000; }
 .tp.tpm .mfilm.is-playing.is-portrait { aspect-ratio: 9 / 16; height: min(70vh, 680px); width: auto; max-width: 100%; margin: 0 auto; }
+
+/* "Our Process" under the contact form */
+.tp.tpm .mprocess { margin-top: var(--m-gap); }
+.tp.tpm .process-list--modern .mh2 { margin: 0 0 22px; }
+.tp.tpm .process-list--modern li { border-bottom-color: rgba(0, 0, 0, .08); }

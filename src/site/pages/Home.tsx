@@ -84,12 +84,6 @@ export default function Home({ c, videos = [], stories }: { c: HomeContent; vide
         </div>
       </section>
 
-      <section className="recent">
-        <div className="head"><Reveal as="h2" className="h-fulgate">{c.recentWork.heading}</Reveal></div>
-        <div className="gallery"><Masonry images={c.recentWork.images} label={c.recentWork.heading} /></div>
-        <Reveal className="more"><Button href={c.recentWork.button.href} label={c.recentWork.button.label} /></Reveal>
-      </section>
-
       <section className="cta-band">
         <ParallaxBg className="bg no-mobile" style={{ backgroundImage: bgUrl(c.cta.image) }} />
         <ParallaxBg className="bg only-mobile" style={{ backgroundImage: bgUrl(c.cta.imageMobile, 960) }} />
@@ -98,10 +92,15 @@ export default function Home({ c, videos = [], stories }: { c: HomeContent; vide
             <Reveal as="h2" className="h-fulgate">{c.cta.heading}</Reveal>
             <Reveal className="btn-row">
               <Button href={c.cta.button.href} label={c.cta.button.label} light />
-              {c.cta.bookButton?.label && <Button href={c.cta.bookButton.href} label={c.cta.bookButton.label} light className="solid" />}
             </Reveal>
           </div>
         </div>
+      </section>
+
+      <section className="recent">
+        <div className="head"><Reveal as="h2" className="h-fulgate">{c.recentWork.heading}</Reveal></div>
+        <div className="gallery"><Masonry images={c.recentWork.images} label={c.recentWork.heading} /></div>
+        <Reveal className="more"><Button href={c.recentWork.button.href} label={c.recentWork.button.label} /></Reveal>
       </section>
     </>
   );
