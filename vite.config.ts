@@ -24,7 +24,7 @@ const pages = [
   // public pages
   '/', '/portfolio/', '/videos/', '/wedding-stories/', ...storyPages(), '/about/', '/contact/', '/the-tplum-signature/', '/faq/', '/book/', '/coming-soon/', '/404/',
   // booking flows
-  '/booking/', '/booking/kiddies/', '/booking/confirmed/', '/events/',
+  '/booking/', '/booking/wedding/', '/booking/kiddies/', '/booking/confirmed/', '/events/',
   // app screens (browser-only content)
   '/dashboard/', '/dashboard/login/', '/account/', '/checkin/', '/cms-preview/',
   // one page per kind of private link

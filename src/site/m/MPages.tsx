@@ -193,6 +193,7 @@ export function MHome({ c, videos, stories }: { c: HomeContent; videos: Video[];
             <Reveal as="h2" className="mh2">{c.cta.heading}</Reveal>
             <Reveal className="mbtns">
               <Pill href={c.cta.button.href} label={c.cta.button.label} light />
+              {c.cta.bookButton?.label && <Pill href={c.cta.bookButton.href} label={c.cta.bookButton.label} className="mpill--ghost" />}
             </Reveal>
           </div>
           <div className="mcta__img m2-frame"><Img image={c.cta.image} sizes="(max-width: 767px) 100vw, 560px" /></div>
@@ -230,6 +231,7 @@ export function MAbout({ c }: { c: AboutContent }) {
           <Reveal><Rich html={c.profile.body} className="mbody" /></Reveal>
           <Reveal className="mbtns">
             <Pill href={c.profile.button.href} label={c.profile.button.label} dark />
+            {c.profile.bookButton?.label && <Pill href={c.profile.bookButton.href} label={c.profile.bookButton.label} className="mpill--outline" />}
           </Reveal>
         </div>
       </section>
@@ -281,6 +283,7 @@ export function MContact({ c, site }: { c: ContactContent; site: SiteContent }) 
         <div className="mcard mcard--dark mcontact-side">
           <Reveal as="h2" className="mh2">{c.intro.heading}</Reveal>
           <Reveal><Rich html={c.intro.body} className="mlist" /></Reveal>
+          {c.intro.bookButton?.label && <Reveal className="mbtns"><Pill href={c.intro.bookButton.href} label={c.intro.bookButton.label} light /></Reveal>}
           <ContactChips site={site} />
         </div>
         <div className="mcard mform"><ContactForm form={c.form} /></div>

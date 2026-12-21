@@ -27,6 +27,7 @@ import { Route as VideosRouteImport } from './routes/videos'
 import { Route as BookingIndexRouteImport } from './routes/booking/index'
 import { Route as BookingConfirmedRouteImport } from './routes/booking/confirmed'
 import { Route as BookingKiddiesRouteImport } from './routes/booking/kiddies'
+import { Route as BookingWeddingRouteImport } from './routes/booking/wedding'
 import { Route as ClientGalleryIndexRouteImport } from './routes/client-gallery/index'
 import { Route as ContractIndexRouteImport } from './routes/contract/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
@@ -125,6 +126,11 @@ const BookingKiddiesRoute = BookingKiddiesRouteImport.update({
   path: '/booking/kiddies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookingWeddingRoute = BookingWeddingRouteImport.update({
+  id: '/booking/wedding',
+  path: '/booking/wedding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClientGalleryIndexRoute = ClientGalleryIndexRouteImport.update({
   id: '/client-gallery/',
   path: '/client-gallery/',
@@ -179,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/videos': typeof VideosRoute
   '/booking/confirmed': typeof BookingConfirmedRoute
   '/booking/kiddies': typeof BookingKiddiesRoute
+  '/booking/wedding': typeof BookingWeddingRoute
   '/dashboard/login': typeof DashboardLoginRoute
   '/wedding-stories/$slug': typeof WeddingStoriesSlugRoute
   '/booking/': typeof BookingIndexRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/videos': typeof VideosRoute
   '/booking/confirmed': typeof BookingConfirmedRoute
   '/booking/kiddies': typeof BookingKiddiesRoute
+  '/booking/wedding': typeof BookingWeddingRoute
   '/dashboard/login': typeof DashboardLoginRoute
   '/wedding-stories/$slug': typeof WeddingStoriesSlugRoute
   '/booking': typeof BookingIndexRoute
@@ -233,6 +241,7 @@ export interface FileRoutesById {
   '/videos': typeof VideosRoute
   '/booking/confirmed': typeof BookingConfirmedRoute
   '/booking/kiddies': typeof BookingKiddiesRoute
+  '/booking/wedding': typeof BookingWeddingRoute
   '/dashboard/login': typeof DashboardLoginRoute
   '/wedding-stories/$slug': typeof WeddingStoriesSlugRoute
   '/booking/': typeof BookingIndexRoute
@@ -262,6 +271,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/booking/confirmed'
     | '/booking/kiddies'
+    | '/booking/wedding'
     | '/dashboard/login'
     | '/wedding-stories/$slug'
     | '/booking/'
@@ -288,6 +298,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/booking/confirmed'
     | '/booking/kiddies'
+    | '/booking/wedding'
     | '/dashboard/login'
     | '/wedding-stories/$slug'
     | '/booking'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/videos'
     | '/booking/confirmed'
     | '/booking/kiddies'
+    | '/booking/wedding'
     | '/dashboard/login'
     | '/wedding-stories/$slug'
     | '/booking/'
@@ -343,6 +355,7 @@ export interface RootRouteChildren {
   VideosRoute: typeof VideosRoute
   BookingConfirmedRoute: typeof BookingConfirmedRoute
   BookingKiddiesRoute: typeof BookingKiddiesRoute
+  BookingWeddingRoute: typeof BookingWeddingRoute
   WeddingStoriesSlugRoute: typeof WeddingStoriesSlugRoute
   BookingIndexRoute: typeof BookingIndexRoute
   ClientGalleryIndexRoute: typeof ClientGalleryIndexRoute
@@ -479,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookingKiddiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/booking/wedding': {
+      id: '/booking/wedding'
+      path: '/booking/wedding'
+      fullPath: '/booking/wedding'
+      preLoaderRoute: typeof BookingWeddingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/client-gallery/': {
       id: '/client-gallery/'
       path: '/client-gallery'
@@ -563,6 +583,7 @@ const rootRouteChildren: RootRouteChildren = {
   VideosRoute: VideosRoute,
   BookingConfirmedRoute: BookingConfirmedRoute,
   BookingKiddiesRoute: BookingKiddiesRoute,
+  BookingWeddingRoute: BookingWeddingRoute,
   WeddingStoriesSlugRoute: WeddingStoriesSlugRoute,
   BookingIndexRoute: BookingIndexRoute,
   ClientGalleryIndexRoute: ClientGalleryIndexRoute,

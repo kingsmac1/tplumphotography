@@ -26,8 +26,8 @@
   },
   "header": {
    "bookButton": {
-    "label": "CONTACT US",
-    "href": "/contact/"
+    "label": "BOOK NOW",
+    "href": "/booking/wedding/#book"
    }
   },
   "contact": {
@@ -52,11 +52,11 @@
     },
     {
      "label": "Services",
-     "href": "/the-tplum-signature/",
+     "href": "/booking/wedding/",
      "children": [
       {
        "label": "Wedding",
-       "href": "/the-tplum-signature/"
+       "href": "/booking/wedding/"
       },
       {
        "label": "Photography & Videography",
@@ -654,6 +654,10 @@
     "width": 1964,
     "height": 2560,
     "alt": ""
+   },
+   "bookButton": {
+    "label": "BOOK NOW",
+    "href": "/booking/wedding/#book"
    }
   }
  },
@@ -1034,7 +1038,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/contact/",
+   "href": "/booking/wedding/#book",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1088,6 +1092,10 @@
    "button": {
     "label": "Get in Touch",
     "href": "/contact/"
+   },
+   "bookButton": {
+    "label": "Book Now",
+    "href": "/booking/wedding/#book"
    }
   }
  },
@@ -1120,7 +1128,11 @@
   },
   "intro": {
    "heading": "Contact Session!",
-   "body": "<ul><li>Kindly allow 24–48 hours for a reply. If you don’t see an email within that time, please check your spam or junk folder.</li><li>After connecting, we’ll send over our pricing and full details, and would love to arrange a Phone call, Zoom or Google Meet call to talk through your vision.</li><li>We can’t wait to connect and capture your meaningful moments.</li></ul>"
+   "body": "<ul><li>Kindly allow 24–48 hours for a reply. If you don’t see an email within that time, please check your spam or junk folder.</li><li>After connecting, we’ll send over our pricing and full details, and would love to arrange a Phone call, Zoom or Google Meet call to talk through your vision.</li><li>We can’t wait to connect and capture your meaningful moments.</li></ul>",
+   "bookButton": {
+    "label": "Book Now",
+    "href": "/booking/wedding/#book"
+   }
   },
   "form": {
    "labels": {
@@ -1239,7 +1251,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/contact/",
+   "href": "/booking/wedding/#book",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1415,7 +1427,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/contact/"
+     "href": "/booking/wedding/#book"
     }
    },
    {
@@ -1430,7 +1442,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/contact/"
+     "href": "/booking/wedding/#book"
     }
    },
    {
@@ -1445,7 +1457,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/contact/"
+     "href": "/booking/wedding/#book"
     }
    },
    {
@@ -1460,7 +1472,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/contact/"
+     "href": "/booking/wedding/#book"
     }
    }
   ],
@@ -1508,7 +1520,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/contact/",
+   "href": "/booking/wedding/#book",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1652,7 +1664,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/contact/",
+   "href": "/booking/wedding/#book",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",

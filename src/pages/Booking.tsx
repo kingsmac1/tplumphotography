@@ -446,7 +446,7 @@ const Booking = ({ category = "portrait" }: { category?: SessionCategory }) => {
             </>
           ) : <h1 className="font-display text-5xl md:text-7xl mb-2">Pricing &amp; Booking</h1>}
           {!kiddies && <Link
-            to="/contact/"
+            to="/booking/wedding/#book"
             className="group flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-accent text-accent-foreground px-6 py-6 md:px-10 md:py-8 my-6 transition-opacity hover:opacity-90"
           >
             <div>
@@ -454,11 +454,11 @@ const Booking = ({ category = "portrait" }: { category?: SessionCategory }) => {
                 BOOKING A WEDDING?
               </p>
               <p className="font-body text-base md:text-lg font-bold mt-1">
-                Weddings, elopements, vow renewals &amp; more — contact us and we’ll arrange a consultation.
+                Weddings, elopements, vow renewals &amp; more — see our wedding collections.
               </p>
             </div>
             <span className="inline-flex items-center justify-center gap-2 bg-background text-foreground px-8 py-4 font-body text-sm md:text-base font-bold tracking-widest shrink-0 group-hover:gap-4 transition-all">
-              CONTACT US <ChevronRight size={20} />
+              BOOK HERE <ChevronRight size={20} />
             </span>
           </Link>}
           <p className="text-muted-foreground font-body mb-10">

@@ -5,7 +5,7 @@ import { cmsPage } from "@/site/PageRoute";
 const page = cmsPage("book", "/book/");
 
 /**
- * The old booking hub. Bookings now start on the contact page, so this address forwards there
+ * The old booking hub. Every booking button now opens the wedding enquiry form, so this address forwards there
  * (Cloudflare does it with a 301 in public/_redirects; this covers in-app visits). The portrait and Tplum Kiddies
  * pages are reached from the menu only.
  */
@@ -16,6 +16,6 @@ export const Route = createFileRoute("/book")({
 });
 
 function Forward() {
-  useEffect(() => { window.location.replace("/contact/"); }, []);
+  useEffect(() => { window.location.replace("/booking/wedding/#book"); }, []);
   return <page.component data={Route.useLoaderData()} />;
 }
