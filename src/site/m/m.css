@@ -455,3 +455,9 @@ html.js .tp.tpm .reveal.in { animation: m2Rise 1.1s cubic-bezier(.2, .8, .2, 1) 
 .tp.tpm .mprocess { margin-top: var(--m-gap); }
 .tp.tpm .process-list--modern .mh2 { margin: 0 0 22px; }
 .tp.tpm .process-list--modern li { border-bottom-color: rgba(0, 0, 0, .08); }
+
+/* Contact form section inside the modern card (same look as the classic one) */
+.tp.tpm .mcontact-book { margin-top: calc(var(--m-gap) * .6); }
+.tp.tpm .mcontact-book .mcard { background: #fff; }
+.tp.tpm .mcontact-book .cbook { padding: clamp(8px, 2vw, 40px); border-top: 0; }
+@media (max-width: 767px) { .tp.tpm .mcontact-book .cbook { padding: 4px 0; } }

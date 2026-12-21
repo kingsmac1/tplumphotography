@@ -5,7 +5,7 @@ import { isPortrait, type Video } from "@/cms/content";
 import { SEED, type AboutContent, type BookContent, type ContactContent, type FaqContent, type HomeContent, type PortfolioContent, type SignatureContent, type SiteContent, type StoriesContent, type VideosContent } from "@/cms/types";
 import { Img, Reveal, Rich, bgUrl, BG_PHONE_WIDTH } from "../ui";
 import { HeroSlider, Masonry, Reviews } from "../widgets";
-import ContactForm from "../ContactForm";
+import { ContactBook } from "../pages/Contact";
 import { InlineFrame, PlayMark, VideoThumb } from "../video/Player";
 import { homeFilms, useCategories } from "../video/ClassicFilms";
 import { MStoriesSection } from "../stories";
@@ -277,14 +277,7 @@ export function MContact({ c, site }: { c: ContactContent; site: SiteContent }) 
   return (
     <>
       <MPageHero heading={c.hero.heading} image={c.hero.image} />
-      <section className="mwrap mcontact-grid">
-        <div className="mcard mcard--dark mcontact-side">
-          <Reveal as="h2" className="mh2">{c.intro.heading}</Reveal>
-          <Reveal><Rich html={c.intro.body} className="mlist" /></Reveal>
-          <ContactChips site={site} />
-        </div>
-        <div className="mcard mform"><ContactForm form={c.form} /></div>
-      </section>
+      <section className="mwrap mcontact-book"><div className="mcard"><ContactBook c={c} site={site} /></div></section>
       <section className="mwrap mprocess"><div className="mcard process-list--modern"><ProcessList headingClass="mh2" /></div></section>
     </>
   );
