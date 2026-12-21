@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "@tanstack/react-router";
 import Lenis from "lenis";
-import { ArrowUp, Camera, Home as HomeIcon, LayoutGrid, Mail, Menu as MenuIcon } from "lucide-react";
+import { ArrowUp, Home as HomeIcon, LayoutGrid, Mail, Menu as MenuIcon, UserRound } from "lucide-react";
 import { SEED, type CmsImage, type SiteContent } from "@/cms/types";
 import { Img } from "./ui";
 import { IconFacebook, IconInstagram } from "./icons";
@@ -102,7 +102,7 @@ export function ModernHeader({ site, onMenu, menuOpen, solid }: { site: SiteCont
         <a href="/" className="m-brand" aria-label={`${site.brand.siteName} home`}>
           <Img image={site.brand.logoLight} sizes="160px" loading="eager" alt={site.brand.siteName} />
         </a>
-        <nav className="m-split m-split--right" aria-label="Book">
+        <nav className="m-split m-split--right" aria-label="Contact">
           <ul>
             {book?.label && <li><a href={book.href} className="m-book magnetic"><span className="m-dot" aria-hidden="true" />{book.label}</a></li>}
           </ul>
@@ -207,7 +207,7 @@ export function ModernMenu({ site, open, onClose }: { site: SiteContent; open: b
             })}
           </motion.ul>
         </nav>
-        <aside className="m-menu__aside" aria-label="Book or get in touch">
+        <aside className="m-menu__aside" aria-label="Get in touch">
           <div className="m-menu__item m-menu__preview" style={{ animationDelay: "200ms" }} aria-hidden="true">
             {[...new Map(all.map((n) => [n.href, n])).values()].map((n) => {
               const img = previewFor(n.href);
@@ -215,8 +215,8 @@ export function ModernMenu({ site, open, onClose }: { site: SiteContent; open: b
             })}
           </div>
           <div className="m-menu__item m-menu__ctas" style={{ animationDelay: "320ms" }}>
-            {book?.label && <a href={book.href} onClick={onClose} className="btn solid light">{book.label}</a>}
-            {contactItem && <a href={contactItem.href} onClick={onClose} className="btn light">{contactItem.label}</a>}
+            {/* one button only: Contact us (bookings start on the contact page) */}
+            {(book?.href || contactItem) && <a href={book?.href || contactItem!.href} onClick={onClose} className="btn solid light">{book?.label || contactItem!.label}</a>}
           </div>
           <div className="m-menu__item m-menu__contact" style={{ animationDelay: "400ms" }}>
             <a href={`mailto:${site.contact.email}`}>{site.contact.email.toLowerCase()}</a>
@@ -233,15 +233,16 @@ export function ModernMenu({ site, open, onClose }: { site: SiteContent; open: b
 export function TabBar({ site, onMenu }: { site: SiteContent; onMenu: () => void }) {
   const { pathname } = useLocation();
   const find = (p: string) => site.menu.items.find((i) => norm(i.href) === p);
-  const home = find("/"), work = find("/portfolio/"), contact = find("/contact/");
-  const book = site.header?.bookButton;
+  const home = find("/"), work = find("/portfolio/"), about = find("/about/");
+  // the raised middle button: the header's call to action (Contact us); bookings start on the contact page
+  const cta = site.header?.bookButton?.href ? site.header.bookButton : { href: "/contact/", label: "Contact" };
   const on = (href?: string) => (href && norm(pathname) === norm(href) ? "page" : undefined);
   return (
     <nav className="m-tabbar" aria-label="Quick links">
       {home && <a href={home.href} aria-current={on(home.href)}><HomeIcon size={20} aria-hidden="true" />{home.label}</a>}
       {work && <a href={work.href} aria-current={on(work.href)}><LayoutGrid size={20} aria-hidden="true" />{work.label}</a>}
-      {book?.label && <a href={book.href} className="m-tab-book" aria-current={on(book.href)}><span><Camera size={22} aria-hidden="true" /></span>{book.label.replace(/\s*now$/i, "")}</a>}
-      {contact && <a href={contact.href} aria-current={on(contact.href)}><Mail size={20} aria-hidden="true" />{contact.label}</a>}
+      <a href={cta.href} className="m-tab-book" aria-current={on(cta.href)}><span><Mail size={22} aria-hidden="true" /></span>{/contact/i.test(cta.label) ? "Contact" : cta.label.replace(/\s*now$/i, "")}</a>
+      {about && <a href={about.href} aria-current={on(about.href)}><UserRound size={20} aria-hidden="true" />{about.label}</a>}
       <button type="button" onClick={onMenu}><MenuIcon size={20} aria-hidden="true" />Menu</button>
     </nav>
   );

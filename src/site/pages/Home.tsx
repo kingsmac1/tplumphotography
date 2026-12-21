@@ -92,7 +92,6 @@ export default function Home({ c, videos = [], stories }: { c: HomeContent; vide
             <Reveal as="h2" className="h-fulgate">{c.cta.heading}</Reveal>
             <Reveal className="btn-row">
               <Button href={c.cta.button.href} label={c.cta.button.label} light />
-              {c.cta.bookButton?.label && <Button href={c.cta.bookButton.href} label={c.cta.bookButton.label} light className="solid" />}
             </Reveal>
           </div>
         </div>

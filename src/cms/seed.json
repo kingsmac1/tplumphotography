@@ -26,8 +26,8 @@
   },
   "header": {
    "bookButton": {
-    "label": "BOOK NOW",
-    "href": "/booking/wedding/#book"
+    "label": "CONTACT US",
+    "href": "/contact/"
    }
   },
   "contact": {
@@ -51,29 +51,11 @@
      "children": []
     },
     {
-     "label": "Services",
-     "href": "/booking/wedding/",
-     "children": [
-      {
-       "label": "Wedding",
-       "href": "/booking/wedding/"
-      },
-      {
-       "label": "Photography & Videography",
-       "href": "/booking/"
-      },
-      {
-       "label": "Tplum Kiddies",
-       "href": "/booking/kiddies/"
-      }
-     ]
-    },
-    {
      "label": "Portfolio",
      "href": "/portfolio/",
      "children": [
       {
-       "label": "Wedding Stories",
+       "label": "Wedding Portfolio",
        "href": "/wedding-stories/"
       },
       {
@@ -654,10 +636,6 @@
     "width": 1964,
     "height": 2560,
     "alt": ""
-   },
-   "bookButton": {
-    "label": "BOOK NOW",
-    "href": "/booking/wedding/#book"
    }
   }
  },
@@ -1038,7 +1016,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1092,10 +1070,6 @@
    "button": {
     "label": "Get in Touch",
     "href": "/contact/"
-   },
-   "bookButton": {
-    "label": "Book Now",
-    "href": "/booking/wedding/#book"
    }
   }
  },
@@ -1128,11 +1102,7 @@
   },
   "intro": {
    "heading": "Contact Session!",
-   "body": "<ul><li>Kindly allow 24–48 hours for a reply. If you don’t see an email within that time, please check your spam or junk folder.</li><li>After connecting, we’ll send over our pricing and full details, and would love to arrange a Phone call, Zoom or Google Meet call to talk through your vision.</li><li>We can’t wait to connect and capture your meaningful moments.</li></ul>",
-   "bookButton": {
-    "label": "Book Now",
-    "href": "/booking/wedding/#book"
-   }
+   "body": "<ul><li>Kindly allow 24–48 hours for a reply. If you don’t see an email within that time, please check your spam or junk folder.</li><li>After connecting, we’ll send over our pricing and full details, and would love to arrange a Phone call, Zoom or Google Meet call to talk through your vision.</li><li>We can’t wait to connect and capture your meaningful moments.</li></ul>"
   },
   "form": {
    "labels": {
@@ -1251,7 +1221,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1427,7 +1397,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    },
    {
@@ -1442,7 +1412,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    },
    {
@@ -1457,7 +1427,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    },
    {
@@ -1472,7 +1442,7 @@
     },
     "button": {
      "label": "Book Now",
-     "href": "/booking/wedding/#book"
+     "href": "/contact/"
     }
    }
   ],
@@ -1520,7 +1490,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",
@@ -1536,12 +1506,12 @@
  },
  "wedding-stories": {
   "seo": {
-   "title": "Wedding Stories → Tplum Photography",
+   "title": "Wedding Portfolio → Tplum Photography",
    "description": "Wedding and engagement stories by Tplum Photography, Calgary | Edmonton | Toronto wedding photographer. See each couple's day.",
-   "ogTitle": "Wedding Stories → Tplum Photography",
+   "ogTitle": "Wedding Portfolio → Tplum Photography",
    "ogDescription": "Wedding and engagement stories by Tplum Photography.",
    "ogType": "article",
-   "twitterTitle": "Wedding Stories → Tplum Photography",
+   "twitterTitle": "Wedding Portfolio → Tplum Photography",
    "twitterDescription": "Wedding and engagement stories by Tplum Photography.",
    "shareImage": {
     "src": "/media/cropped-tplum-logo-dark-1000.webp",
@@ -1552,7 +1522,7 @@
    }
   },
   "hero": {
-   "heading": "Wedding Stories",
+   "heading": "Wedding Portfolio",
    "image": {
     "src": "/media/image-w1-jpg-scaled-1735.webp",
     "srcset": "/media/image-w1-jpg-scaled-480.webp 480w, /media/image-w1-jpg-scaled-960.webp 960w, /media/image-w1-jpg-scaled-1600.webp 1600w, /media/image-w1-jpg-scaled-1735.webp 1735w",
@@ -1664,7 +1634,7 @@
   "book": {
    "heading": "CLICK HERE TO BOOK",
    "text": "Destination weddings | Available to travel",
-   "href": "/booking/wedding/#book",
+   "href": "/contact/",
    "image": {
     "src": "/media/20-copy-jpg-1-scaled-2075.webp",
     "srcset": "/media/20-copy-jpg-1-scaled-480.webp 480w, /media/20-copy-jpg-1-scaled-960.webp 960w, /media/20-copy-jpg-1-scaled-1600.webp 1600w, /media/20-copy-jpg-1-scaled-2075.webp 2075w",

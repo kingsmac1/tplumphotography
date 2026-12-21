@@ -182,7 +182,7 @@ export function MPageHero({ heading, image, crumb }: { heading: string; image?: 
   );
 }
 
-/** "Book now" card: dark rounded block, words on the left, the photo inset on the right. */
+/** "Contact us" card: dark rounded block, words on the left, the photo inset on the right. */
 export function MBookCard({ book }: { book: { href: string; image?: Partial<CmsImage> | null; heading: string; text: string } }) {
   return (
     <section className="mwrap mbook">
@@ -190,7 +190,7 @@ export function MBookCard({ book }: { book: { href: string; image?: Partial<CmsI
         <div className="mbook__text">
           <Reveal as="h2" className="mbook__h">{book.heading}</Reveal>
           <Reveal as="p" className="mbook__p">{book.text}</Reveal>
-          <span className="mpill mpill--light mbook__btn"><span>Book now</span><i aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2} /></i></span>
+          <span className="mpill mpill--light mbook__btn"><span>Contact us</span><i aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2} /></i></span>
         </div>
         <div className="mbook__img m2-frame"><Img image={book.image} sizes="(max-width: 767px) 100vw, 520px" /></div>
       </a>

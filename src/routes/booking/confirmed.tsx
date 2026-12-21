@@ -47,7 +47,7 @@ function Confirmed() {
           <>
             <h1 className="font-display text-5xl mb-4">Payment not completed</h1>
             <p className="text-muted-foreground">Your time is held for 30 minutes. You can go back and try again, or contact us at {site.contact.email.toLowerCase()}.</p>
-            <a href="/booking/wedding/#book" className="inline-block mt-8 border border-foreground px-6 py-3 text-sm tracking-widest">BACK TO BOOKING</a>
+            <a href="/contact/" className="inline-block mt-8 border border-foreground px-6 py-3 text-sm tracking-widest">BACK TO BOOKING</a>
           </>
         ) : (
           <>
